@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#faf9f4">
+<title>Huichow Island · 摄影索引</title>
+<meta name="description" content="Huichow Island — a photographic index of place, light and time.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23faf9f4'/%3E%3Ctext x='32' y='47' font-family='Georgia,serif' font-style='italic' font-size='42' text-anchor='middle' fill='%231b1c1a'%3EH%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Noto+Serif+SC:wght@400;500;600&display=swap">
+<style>
+/* ============================================================
+   Huichow Island — photographic index
+   Tokens: paper #faf9f4 · ink #1b1c1a · line #dcd9cf · accent #2f4a43
+   ============================================================ */
+:root{
+  --paper:#faf9f4;
+  --paper-2:#f0eee5;
+  --ink:#1b1c1a;
+  --muted:#6d6a61;
+  --line:#dcd9cf;
+  --accent:#2f4a43;
+  --serif:"Cormorant Garamond","Noto Serif SC",Georgia,"Songti SC","SimSun",serif;
+  --sans:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  --wrap:1180px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1rem/1.65 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body.at-cover{overflow:hidden}
+h1,h2,p,figure{margin:0}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{width:min(var(--wrap),90%);margin-inline:auto}
+[hidden]{display:none!important}
+
+/* ===== 封面 Cover ===== */
+.cover{
+  position:fixed;inset:0;z-index:60;display:none;flex-direction:column;justify-content:space-between;
+  padding:clamp(1.1rem,3vw,2.2rem) clamp(1.1rem,4vw,2.6rem);
+  background:radial-gradient(120% 80% at 100% 0%,#ffffff 0%,rgba(255,255,255,0) 60%),var(--paper);
+  cursor:pointer;
+}
+body.at-cover .cover{display:flex}
+.cover-top{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.cover-meta{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.cover-main{margin-top:auto;padding-bottom:clamp(1.6rem,7vh,5rem);animation:rise .7s var(--ease) both}
+.cover-title{font:500 clamp(3.4rem,13vw,10.5rem)/.92 var(--serif);letter-spacing:-.02em;color:var(--ink)}
+.cover-title em{font-style:italic;font-weight:400}
+.cover-sub{margin-top:clamp(.9rem,2vw,1.6rem);max-width:32em;color:var(--muted);font-size:clamp(.95rem,1.2vw,1.08rem)}
+.cover-foot{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1.4rem;
+  border-top:1px solid var(--line);padding-top:1rem;animation:rise .7s .12s var(--ease) both;
+}
+.cover-credit{font:italic 400 .98rem/1.3 var(--serif);color:var(--muted)}
+.cover-enter{
+  display:inline-flex;align-items:center;gap:.6rem;background:none;border:0;
+  padding:.35rem 0;border-bottom:1px solid var(--ink);
+  font:500 1.08rem/1 var(--serif);color:var(--ink);
+}
+.cover-enter .arrow{display:inline-block;transition:transform .35s var(--ease)}
+.cover:hover .cover-enter .arrow{transform:translateX(5px)}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* ===== 页眉 Mast ===== */
+.mast{position:sticky;top:0;z-index:40;background:rgba(250,249,244,.92);backdrop-filter:saturate(1.1) blur(8px);border-bottom:1px solid var(--line)}
+.mast-in{display:flex;align-items:center;gap:1rem;min-height:68px}
+.wordmark{text-decoration:none;font:italic 600 clamp(1.25rem,1.8vw,1.55rem)/1.1 var(--serif);letter-spacing:-.015em;white-space:nowrap}
+.wordmark small{font-size:.66em;font-weight:500}
+.mast nav{margin-left:auto;display:flex;align-items:center;gap:1.4rem}
+.nav-link{font:400 1.04rem/1.2 var(--serif);text-decoration:none;position:relative}
+.nav-link::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.nav-link:hover::after{transform:scaleX(1)}
+.lang-switch,.view-switch{background:none;border:1px solid var(--line);border-radius:2px;padding:.28rem .6rem;font-size:.82rem;line-height:1.3;color:var(--muted);transition:border-color .2s,color .2s}
+.lang-switch:hover,.view-switch:hover{border-color:var(--ink);color:var(--ink)}
+
+/* ===== 索引 Index ===== */
+main{padding-block:clamp(2.2rem,5vw,4rem) clamp(2.5rem,6vw,5rem)}
+.works-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.4rem;margin-bottom:.7rem}
+.works-title{font:500 clamp(2.2rem,4vw,3rem)/1 var(--serif);letter-spacing:-.01em}
+.works-intro{color:var(--muted);font-size:.95rem}
+.note{color:var(--muted);font-size:.8rem;margin-bottom:1.5rem}
+
+.filters{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem 1.6rem;padding-block:.85rem;border-block:1px solid var(--line);margin-bottom:clamp(1.4rem,3vw,2.2rem)}
+.field{display:inline-flex;align-items:center;gap:.6rem}
+.field-label{font-size:.78rem;letter-spacing:.1em;color:var(--muted)}
+select#place{
+  appearance:none;-webkit-appearance:none;border:0;border-bottom:1px solid var(--line);border-radius:0;
+  background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%236d6a61' stroke-width='1.2'/%3E%3C/svg%3E") no-repeat right .15rem center;
+  padding:.25rem 1.4rem .25rem .1rem;font:500 1rem/1.4 var(--serif);min-height:36px;cursor:pointer;
+}
+select#place:hover{border-color:var(--ink)}
+.years{display:flex;gap:.1rem;flex-wrap:wrap}
+.year-btn{border:0;background:none;padding:.25rem .55rem;font:500 .95rem/1.4 var(--serif);color:var(--muted);border-bottom:2px solid transparent;min-height:36px}
+.year-btn:hover{color:var(--ink)}
+.year-btn[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+#result{margin-left:auto;color:var(--muted);font-size:.85rem}
+#clear{background:none;border:0;padding:.25rem .1rem;color:var(--muted);font-size:.85rem;text-decoration:underline;text-underline-offset:.2em}
+#clear:hover{color:var(--ink)}
+
+/* ===== 作品网格 Grid ===== */
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(1.1rem,2vw,1.8rem) clamp(1rem,1.8vw,1.6rem)}
+.tile{min-width:0;container-type:inline-size}
+.frame{
+  position:relative;display:flex;align-items:center;justify-content:center;width:100%;
+  aspect-ratio:1/.96;padding:0;border:0;background:var(--paper-2);overflow:hidden;
+}
+.frame img{display:block;width:100%;height:100%;object-fit:contain}
+.frame:hover .plate i{color:var(--accent)}
+.plate{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.45rem;width:100%;height:100%;color:#bdb8a8;transition:color .3s}
+.plate i{font:italic 400 clamp(2rem,3.4vw,3rem)/1 var(--serif);transition:color .3s}
+.plate small{font:600 .62rem/1 var(--sans);letter-spacing:.24em;text-transform:uppercase}
+.tile figcaption{display:flex;align-items:baseline;gap:.6rem;margin-top:.55rem}
+.tile .name{font:500 1.02rem/1.35 var(--serif);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tile figcaption small{margin-left:auto;color:var(--muted);font-size:.76rem;letter-spacing:.03em;white-space:nowrap}
+@container (max-width:180px){
+  .tile figcaption{flex-direction:column;align-items:flex-start;gap:.1rem}
+  .tile figcaption small{margin-left:0}
+}
+
+.empty{padding:4rem 0;text-align:center;color:var(--muted)}
+.empty p{margin-bottom:1rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.35rem;min-height:40px;padding:.42rem .95rem;
+  border:1px solid var(--line);border-radius:2px;background:var(--paper);
+  font:400 .92rem/1.2 var(--sans);transition:border-color .2s;
+}
+.btn:hover{border-color:var(--ink)}
+
+/* ===== 照片浏览器 Viewer ===== */
+#reader{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--paper);color:var(--ink)}
+#reader::backdrop{background:rgba(18,18,16,.45)}
+#reader[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
+.viewer-head{display:flex;align-items:center;gap:1rem;padding:.65rem clamp(14px,3.5vw,42px);border-bottom:1px solid var(--line)}
+.wordmark-sm{font-size:clamp(1.05rem,1.5vw,1.3rem)}
+.counter{font:italic 400 .95rem/1 var(--serif);color:var(--muted);letter-spacing:.03em}
+.viewer-head nav{margin-left:auto;display:flex;align-items:center;gap:.7rem}
+.stage{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:.6rem;padding:clamp(10px,2vw,22px) clamp(14px,3.5vw,42px) clamp(10px,2vw,16px);min-height:0}
+.print{display:grid;place-items:center;min-height:0;margin:0}
+.print img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.print .plate{width:min(100%,58vh);height:auto;aspect-ratio:1/.96}
+.print .plate i{font-size:clamp(2.6rem,5vw,4.4rem)}
+.viewer-foot{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem}
+.caption{font:400 1rem/1.4 var(--serif);color:var(--muted)}
+.controls{margin-left:auto;display:flex;gap:.45rem;flex-wrap:wrap}
+
+/* ===== 页脚 Foot ===== */
+.foot{border-top:1px solid var(--line);padding-block:1.4rem;color:var(--muted);font-size:.85rem}
+.foot-in{display:flex;flex-wrap:wrap;gap:.4rem 1rem;align-items:center;justify-content:space-between}
+#toCover{text-decoration:underline;text-underline-offset:.2em}
+#toCover:hover{color:var(--ink)}
+
+/* ===== 视图模式：默认电脑版（任何窗口宽度都保持四列桌面版式）；body.view-mobile 才启用窄屏自适应 ===== */
+@media (max-width:720px){
+  .mast nav{gap:.8rem}
+  .lang-switch,.view-switch{padding:.24rem .5rem}
+}
+@media (max-width:1020px){
+  body.view-mobile .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:720px){
+  body.view-mobile .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+  body.view-mobile .mast-in{min-height:60px}
+  body.view-mobile .filters{gap:.5rem 1rem}
+  body.view-mobile #result{margin-left:0}
+  body.view-mobile .cover-foot{align-items:flex-start;flex-direction:column}
+  body.view-mobile .viewer-head{gap:.6rem}
+  body.view-mobile .controls{margin-left:0;width:100%}
+  body.view-mobile .controls .btn{flex:1;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body class="at-cover">
+
+<!-- ===== 封面 Cover ===== -->
+<section class="cover" id="cover" aria-label="封面" data-zh-aria="封面" data-en-aria="Cover">
+  <header class="cover-top">
+    <p class="cover-meta" data-zh="摄影索引 · Vol. 01" data-en="Photographic Index · Vol. 01">摄影索引 · Vol. 01</p>
+    <button type="button" class="lang-switch" aria-label="Switch to English">EN</button>
+  </header>
+
+  <div class="cover-main">
+    <h1 class="cover-title">Huichow <em>Island</em></h1>
+    <p class="cover-sub" data-zh="一份关于地方、光线与时间的摄影索引。" data-en="A photographic index of place, light and time.">一份关于地方、光线与时间的摄影索引。</p>
+  </div>
+
+  <footer class="cover-foot">
+    <p class="cover-credit">Photography by Huichow Island</p>
+    <button type="button" class="cover-enter" id="enter">
+      <span data-zh="进入索引" data-en="Enter the index">进入索引</span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </button>
+  </footer>
+</section>
+
+<!-- ===== 页眉 Mast ===== -->
+<header class="mast" id="top">
+  <div class="wrap mast-in">
+    <a class="wordmark" href="#works">Huichow <small>Island</small></a>
+    <nav aria-label="主导航" data-zh-aria="主导航" data-en-aria="Main">
+      <a class="nav-link" href="#works" data-zh="索引" data-en="Index">索引</a>
+      <button type="button" class="view-switch" id="viewSwitch" aria-label="切换到手机版">手机版</button>
+      <button type="button" class="lang-switch" aria-label="Switch to English">EN</button>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== 索引 Index ===== -->
+<main class="wrap">
+  <section id="works" aria-labelledby="works-title">
+    <div class="works-head">
+      <h2 class="works-title" id="works-title"><span data-zh="索引" data-en="Index">索引</span></h2>
+      <p class="works-intro" data-zh="按地点与年份浏览全部照片。" data-en="Browse every photograph by place and year.">按地点与年份浏览全部照片。</p>
+    </div>
+    <p class="note" data-zh="当前为版式预览：照片位将以你的作品替换。" data-en="Layout preview — photo slots will be replaced by your photographs.">当前为版式预览：照片位将以你的作品替换。</p>
+
+    <div class="filters">
+      <label class="field">
+        <span class="field-label" data-zh="地点" data-en="Place">地点</span>
+        <select id="place" aria-label="按地点筛选" data-zh-aria="按地点筛选" data-en-aria="Filter by place"></select>
+      </label>
+
+      <div class="field" role="group" aria-label="按年份筛选" data-zh-aria="按年份筛选" data-en-aria="Filter by year">
+        <span class="field-label" data-zh="年份" data-en="Year">年份</span>
+        <div class="years" id="years"></div>
+      </div>
+
+      <output id="result" aria-live="polite"></output>
+      <button type="button" id="clear" hidden data-zh="清除筛选" data-en="Clear">清除筛选</button>
+    </div>
+
+    <div class="grid" id="grid">
+
+      <figure class="tile" data-place="ili" data-year="2026">
+        <button type="button" class="frame" aria-label="查看照片：新疆 · 伊犁，2026" data-zh-aria="查看照片：新疆 · 伊犁，2026" data-en-aria="View photograph: Xinjiang · Ili, 2026">
+          <span class="plate" aria-hidden="true"><i>01</i><small data-zh="照片位" data-en="Photo slot">照片位</small></span>
+        </button>
+        <figcaption>
+          <span class="name" data-zh="新疆 · 伊犁" data-en="Xinjiang · Ili">新疆 · 伊犁</span>
+          <small>2026 · 06</small>
+        </figcaption>
+      </figure>
+
+      <figure class="tile" data-place="lijiang" data-year="2026">
+        <button type="button" class="frame" aria-label="查看照片：云南 · 丽江，2026" data-zh-aria="查看照片：云南 · 丽江，2026" data-en-aria="View photograph: Yunnan · Lijiang, 2026">
+          <span class="plate" aria-hidden="true"><i>02</i><small data-zh="照片位" data-en="Photo slot">照片位</small></span>
+        </button>
+        <figcaption>
+          <span class="name" data-zh="云南 · 丽江" data-en="Yunnan · Lijiang">云南 · 丽江</span>
+          <small>2026 · 04</small>
+        </figcaption>
+      </figure>
+
+      <figure class="tile" data-place="jiuzhaigou" data-year="2025">
+        <button type="button" class="frame" aria-label="查看照片：四川 · 九寨沟，2025" data-zh-aria="查看照片：四川 · 九寨沟，2025" data-en-aria="View photograph: Sichuan · Jiuzhaigou, 2025">
+          <span class="plate" aria-hidden="true"><i>03</i><small data-zh="照片位" data-en="Photo slot">照片位</small></span>
+        </button>
+        <figcaption>
+          <span class="name" data-zh="四川 · 九寨沟" data-en="Sichuan · Jiuzhaigou">四川 · 九寨沟</span>
+          <small>2025 · 10</small>
+        </figcaption>
+      </figure>
+
+      <figure class="tile" data-place="huangshan" data-year="2025">
+        <button type="button" class="frame" aria-label="查看照片：安徽 · 黄山，2025" data-zh-aria="查看照片：安徽 · 黄山，2025" data-en-aria="View photograph: Anhui · Huangshan, 2025">
+          <span class="plate" aria-hidden="true"><i>04</i><small data-zh="照片位" data-en="Photo slot">照片位</small></span>
+        </button>
+        <figcaption>
+          <span class="name" data-zh="安徽 · 黄山" data-en="Anhui · Huangshan">安徽 · 黄山</span>
+          <small>2025 · 08</small>
+        </figcaption>
+      </figure>
+
+      <figure class="tile" data-place="wuzhen" data-year="2025">
+        <button type="button" class="frame" aria-label="查看照片：浙江 · 乌镇，2025" data-zh-aria="查看照片：浙江 · 乌镇，2025" data-en-aria="View photograph: Zhejiang · Wuzhen, 2025">
+          <span class="plate" aria-hidden="true"><i>05</i><small data-zh="照片位" data-en="Photo slot">照片位</small></span>
+        </button>
+        <figcaption>
+          <span class="name" data-zh="浙江 · 乌镇" data-en="Zhejiang · Wuzhen">浙江 · 乌镇</span>
+          <small>2025 · 05</small>
+        </figcaption>
+      </figure>
+
+      <figure class="tile" data-place="beihai" data-year="2024">
+        <button type="button" class="frame" aria-label="查看照片：广西 · 北海，2024" data-zh-aria="查看照片：广西 · 北海，2024" data-en-aria="View photograph: Guangxi · Beihai, 2024">
+          <span class="plate" aria-hidden="true"><i>06</i><small data-zh="照片位" data-en="Photo slot">照片位</small></span>
+        </button>
+        <figcaption>
+          <span class="name" data-zh="广西 · 北海" data-en="Guangxi · Beihai">广西 · 北海</span>
+          <small>2024 · 11</small>
+        </figcaption>
+      </figure>
+
+      <figure class="tile" data-place="jieyang" data-year="2024">
+        <button type="button" class="frame" aria-label="查看照片：广东 · 揭阳，2024" data-zh-aria="查看照片：广东 · 揭阳，2024" data-en-aria="View photograph: Guangdong · Jieyang, 2024">
+          <span class="plate" aria-hidden="true"><i>07</i><small data-zh="照片位" data-en="Photo slot">照片位</small></span>
+        </button>
+        <figcaption>
+          <span class="name" data-zh="广东 · 揭阳" data-en="Guangdong · Jieyang">广东 · 揭阳</span>
+          <small>2024 · 07</small>
+        </figcaption>
+      </figure>
+
+      <figure class="tile" data-place="xiapu" data-year="2023">
+        <button type="button" class="frame" aria-label="查看照片：福建 · 霞浦，2023" data-zh-aria="查看照片：福建 · 霞浦，2023" data-en-aria="View photograph: Fujian · Xiapu, 2023">
+          <span class="plate" aria-hidden="true"><i>08</i><small data-zh="照片位" data-en="Photo slot">照片位</small></span>
+        </button>
+        <figcaption>
+          <span class="name" data-zh="福建 · 霞浦" data-en="Fujian · Xiapu">福建 · 霞浦</span>
+          <small>2023 · 09</small>
+        </figcaption>
+      </figure>
+
+    </div>
+
+    <div class="empty" id="empty" hidden>
+      <p data-zh="没有符合条件的照片。" data-en="No photographs in this selection.">没有符合条件的照片。</p>
+      <button type="button" class="btn" id="showAll" data-zh="查看全部照片" data-en="View all photographs">查看全部照片</button>
+    </div>
+  </section>
+</main>
+
+<!-- ===== 照片浏览器 Viewer ===== -->
+<dialog id="reader" aria-label="照片浏览器" data-zh-aria="照片浏览器" data-en-aria="Photo viewer">
+  <header class="viewer-head">
+    <span class="wordmark wordmark-sm">Huichow <small>Island</small></span>
+    <span class="counter" id="counter">01 / 08</span>
+    <nav>
+      <button type="button" class="lang-switch" aria-label="Switch to English">EN</button>
+      <button type="button" class="btn" id="close" aria-label="关闭照片" data-zh-aria="关闭照片" data-en-aria="Close photograph"><span data-zh="关闭" data-en="Close">关闭</span>&nbsp;×</button>
+    </nav>
+  </header>
+  <div class="stage">
+    <figure class="print" id="print"></figure>
+    <footer class="viewer-foot">
+      <p class="caption" id="caption"></p>
+      <div class="controls">
+        <button type="button" class="btn" id="prev" aria-label="上一张" data-zh-aria="上一张" data-en-aria="Previous photograph"><span aria-hidden="true">←</span> <span data-zh="上一张" data-en="Prev">上一张</span></button>
+        <button type="button" class="btn" id="play" aria-pressed="false"><span id="play-label" data-zh="播放" data-en="Play">播放</span></button>
+        <button type="button" class="btn" id="next" aria-label="下一张" data-zh-aria="下一张" data-en-aria="Next photograph"><span data-zh="下一张" data-en="Next">下一张</span> <span aria-hidden="true">→</span></button>
+      </div>
+    </footer>
+  </div>
+</dialog>
+
+<!-- ===== 页脚 Foot ===== -->
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>Photography © 2026 Huichow Island</span>
+    <a href="#cover" id="toCover" data-zh="返回封面" data-en="Back to cover">返回封面</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var docEl = document.documentElement;
+  var body = document.body;
+  var tiles = Array.prototype.slice.call(document.querySelectorAll('.tile'));
+  var grid = document.getElementById('grid');
+  var placeSel = document.getElementById('place');
+  var yearsBox = document.getElementById('years');
+  var resultOut = document.getElementById('result');
+  var clearBtn = document.getElementById('clear');
+  var emptyBox = document.getElementById('empty');
+  var showAllBtn = document.getElementById('showAll');
+  var cover = document.getElementById('cover');
+  var enterBtn = document.getElementById('enter');
+  var toCover = document.getElementById('toCover');
+  var reader = document.getElementById('reader');
+  var printBox = document.getElementById('print');
+  var counter = document.getElementById('counter');
+  var caption = document.getElementById('caption');
+  var prevBtn = document.getElementById('prev');
+  var nextBtn = document.getElementById('next');
+  var playBtn = document.getElementById('play');
+  var playLabel = document.getElementById('play-label');
+  var closeBtn = document.getElementById('close');
+  var viewSwitch = document.getElementById('viewSwitch');
+
+  var lang = 'zh';
+  try { if (localStorage.getItem('hi-lang') === 'en') { lang = 'en'; } } catch (e) {}
+
+  /* 视图模式：默认电脑版（desktop）；'mobile' 才启用窄屏自适应 */
+  var viewMode = 'desktop';
+  try { if (localStorage.getItem('hi-view') === 'mobile') { viewMode = 'mobile'; } } catch (e) {}
+
+  var state = { place: '', year: '' };
+  var list = [];
+  var idx = 0;
+  var timer = null;
+  var playing = false;
+  var SLIDE_MS = 5000;
+
+  /* ---------- 语言 Language ---------- */
+  function applyLang(next) {
+    lang = next;
+    docEl.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    document.querySelectorAll('[data-zh]').forEach(function (el) {
+      el.textContent = el.dataset[lang];
+    });
+    document.querySelectorAll('[data-zh-aria]').forEach(function (el) {
+      el.setAttribute('aria-label', el.dataset[lang + 'Aria']);
+    });
+    document.title = lang === 'zh' ? 'Huichow Island · 摄影索引' : 'Huichow Island · Photographic Index';
+    document.querySelectorAll('.lang-switch').forEach(function (b) {
+      b.textContent = lang === 'zh' ? 'EN' : '中';
+      b.setAttribute('aria-label', lang === 'zh' ? 'Switch to English' : '切换到中文');
+    });
+    buildPlaces();
+    applyFilter();
+    syncPlay();
+    applyView();
+    try { localStorage.setItem('hi-lang', lang); } catch (e) {}
+  }
+
+  /* ---------- 电脑版 / 手机版视图切换 ---------- */
+  function applyView() {
+    body.classList.toggle('view-mobile', viewMode === 'mobile');
+    viewSwitch.textContent = viewMode === 'mobile'
+      ? (lang === 'zh' ? '电脑版' : 'Desktop')
+      : (lang === 'zh' ? '手机版' : 'Mobile');
+    viewSwitch.setAttribute('aria-label', viewMode === 'mobile'
+      ? (lang === 'zh' ? '切换到电脑版' : 'Switch to desktop view')
+      : (lang === 'zh' ? '切换到手机版' : 'Switch to mobile view'));
+  }
+
+  viewSwitch.addEventListener('click', function () {
+    viewMode = viewMode === 'mobile' ? 'desktop' : 'mobile';
+    try { localStorage.setItem('hi-view', viewMode); } catch (e) {}
+    applyView();
+  });
+
+  document.querySelectorAll('.lang-switch').forEach(function (b) {
+    b.addEventListener('click', function (e) {
+      e.stopPropagation();
+      applyLang(lang === 'zh' ? 'en' : 'zh');
+    });
+  });
+
+  /* ---------- 地点筛选 Place filter ---------- */
+  function buildPlaces() {
+    var current = state.place;
+    placeSel.innerHTML = '';
+    placeSel.add(new Option(lang === 'zh' ? '全部地点' : 'All places', ''));
+    var seen = {};
+    tiles.forEach(function (t) {
+      var key = t.dataset.place;
+      if (seen[key]) { return; }
+      seen[key] = true;
+      var nm = t.querySelector('.name');
+      placeSel.add(new Option(nm.dataset[lang], key));
+    });
+    placeSel.value = current;
+  }
+
+  placeSel.addEventListener('change', function () {
+    state.place = placeSel.value;
+    applyFilter();
+  });
+
+  /* ---------- 年份筛选 Year filter ---------- */
+  function buildYears() {
+    var years = [];
+    tiles.forEach(function (t) {
+      if (years.indexOf(t.dataset.year) < 0) { years.push(t.dataset.year); }
+    });
+    years.sort(function (a, b) { return b - a; });
+
+    var allBtn = document.createElement('button');
+    allBtn.type = 'button';
+    allBtn.className = 'year-btn';
+    allBtn.dataset.year = '';
+    allBtn.dataset.zh = '全部';
+    allBtn.dataset.en = 'All';
+    allBtn.textContent = allBtn.dataset[lang];
+    allBtn.setAttribute('aria-pressed', 'true');
+    yearsBox.appendChild(allBtn);
+
+    years.forEach(function (y) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'year-btn';
+      b.dataset.year = y;
+      b.textContent = y;
+      b.setAttribute('aria-pressed', 'false');
+      yearsBox.appendChild(b);
+    });
+  }
+
+  yearsBox.addEventListener('click', function (e) {
+    var b = e.target.closest('.year-btn');
+    if (!b) { return; }
+    state.year = b.dataset.year;
+    applyFilter();
+  });
+
+  /* ---------- 筛选逻辑 Filtering ---------- */
+  function visible() {
+    return tiles.filter(function (t) {
+      return (!state.place || t.dataset.place === state.place) &&
+             (!state.year || t.dataset.year === state.year);
+    });
+  }
+
+  function applyFilter() {
+    var vis = visible();
+    var set = new Set(vis);
+    tiles.forEach(function (t) { t.hidden = !set.has(t); });
+    resultOut.textContent = lang === 'zh'
+      ? '共 ' + vis.length + ' 张'
+      : vis.length + (vis.length === 1 ? ' photograph' : ' photographs');
+    clearBtn.hidden = !(state.place || state.year);
+    emptyBox.hidden = vis.length !== 0;
+    Array.prototype.forEach.call(yearsBox.children, function (b) {
+      b.setAttribute('aria-pressed', b.dataset.year === state.year ? 'true' : 'false');
+    });
+  }
+
+  clearBtn.addEventListener('click', function () {
+    state.place = '';
+    state.year = '';
+    placeSel.value = '';
+    applyFilter();
+  });
+
+  showAllBtn.addEventListener('click', function () {
+    state.place = '';
+    state.year = '';
+    placeSel.value = '';
+    applyFilter();
+  });
+
+  /* ---------- 照片浏览器 Viewer ---------- */
+  function openReader(tile) {
+    list = visible();
+    idx = list.indexOf(tile);
+    if (idx < 0) { idx = 0; }
+    renderSlide();
+    reader.showModal();
+  }
+
+  function renderSlide() {
+    if (!list.length) { return; }
+    var t = list[idx];
+    var media = t.querySelector('.frame').firstElementChild.cloneNode(true);
+    printBox.replaceChildren(media);
+    counter.textContent = String(idx + 1).padStart(2, '0') + ' / ' + String(list.length).padStart(2, '0');
+    caption.textContent = t.querySelector('.name').textContent + ' — ' + t.querySelector('figcaption small').textContent;
+  }
+
+  function step(d) {
+    if (!list.length) { return; }
+    idx = (idx + d + list.length) % list.length;
+    renderSlide();
+  }
+
+  grid.addEventListener('click', function (e) {
+    var btn = e.target.closest('.frame');
+    if (!btn) { return; }
+    openReader(btn.closest('.tile'));
+  });
+
+  prevBtn.addEventListener('click', function () { step(-1); });
+  nextBtn.addEventListener('click', function () { step(1); });
+  closeBtn.addEventListener('click', function () { reader.close(); });
+  reader.addEventListener('close', function () { stopPlay(); });
+
+  reader.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') { step(-1); e.preventDefault(); }
+    if (e.key === 'ArrowRight') { step(1); e.preventDefault(); }
+  });
+
+  /* ---------- 幻灯片 Slideshow ---------- */
+  function syncPlay() {
+    playLabel.textContent = playing
+      ? (lang === 'zh' ? '暂停' : 'Pause')
+      : (lang === 'zh' ? '播放' : 'Play');
+    playBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+  }
+
+  function startPlay() {
+    if (playing || !list.length) { return; }
+    playing = true;
+    syncPlay();
+    timer = setInterval(function () {
+      idx = (idx + 1) % list.length;
+      renderSlide();
+    }, SLIDE_MS);
+  }
+
+  function stopPlay() {
+    if (!playing) { return; }
+    playing = false;
+    clearInterval(timer);
+    timer = null;
+    syncPlay();
+  }
+
+  playBtn.addEventListener('click', function () {
+    if (playing) { stopPlay(); } else { startPlay(); }
+  });
+
+  /* ---------- 封面 Cover ---------- */
+  function enterSite() {
+    body.classList.remove('at-cover');
+    window.scrollTo(0, 0);
+  }
+
+  enterBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    enterSite();
+  });
+
+  cover.addEventListener('click', function (e) {
+    if (e.target.closest('.lang-switch')) { return; }
+    enterSite();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (!body.classList.contains('at-cover')) { return; }
+    if (e.key === 'Enter' || e.key === ' ') {
+      if (e.target.closest && e.target.closest('button')) { return; }
+      e.preventDefault();
+      enterSite();
+    }
+  });
+
+  toCover.addEventListener('click', function (e) {
+    e.preventDefault();
+    body.classList.add('at-cover');
+  });
+
+  /* ---------- 初始化 Init ---------- */
+  buildYears();
+  applyLang(lang);
+})();
+</script>
+</body>
+</html>

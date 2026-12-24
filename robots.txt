@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://huichow-web.github.io/huichow-island/sitemap.xml
