@@ -4,27 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#faf9f4">
+<meta name="theme-color" content="#f7f4ec">
 <title>Huichow Island · 摄影索引</title>
 <meta name="description" content="Huichow Island — a photographic index of place, light and time.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23faf9f4'/%3E%3Ctext x='32' y='47' font-family='Georgia,serif' font-style='italic' font-size='42' text-anchor='middle' fill='%231b1c1a'%3EH%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f7f4ec'/%3E%3Ctext x='32' y='47' font-family='Georgia,serif' font-style='italic' font-size='42' text-anchor='middle' fill='%2339332c'%3EH%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
-<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Noto+Serif+SC:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;500;600&display=swap">
 <style>
 /* ============================================================
    Huichow Island — photographic index
-   Tokens: paper #faf9f4 · ink #1b1c1a · line #dcd9cf · accent #2f4a43
+   界面参照 yanyaophoto.site：纸色 #f7f4ec · 墨 #39332c · 线 #d9d2c4 · 玫瑰 #88485e
    ============================================================ */
 :root{
-  --paper:#faf9f4;
-  --paper-2:#f0eee5;
-  --ink:#1b1c1a;
-  --muted:#6d6a61;
-  --line:#dcd9cf;
-  --accent:#2f4a43;
-  --serif:"Cormorant Garamond","Noto Serif SC",Georgia,"Songti SC","SimSun",serif;
-  --sans:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
-  --wrap:1180px;
+  --paper:#f7f4ec;
+  --ink:#39332c;
+  --muted:#766e63;
+  --line:#d9d2c4;
+  --btn-line:#bdbdb8;
+  --rose:#88485e;
+  --serif:Georgia,"Songti SC","Noto Serif SC","Noto Serif CJK SC","SimSun",serif;
+  --sans:system-ui,-apple-system,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+  --wrap:1176px;
   --ease:cubic-bezier(.22,.61,.36,1);
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -35,143 +35,147 @@ h1,h2,p,figure{margin:0}
 button,select{font:inherit;color:inherit}
 button{cursor:pointer}
 a{color:inherit}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+:focus-visible{outline:2px solid #6b6357;outline-offset:3px}
 .wrap{width:min(var(--wrap),90%);margin-inline:auto}
 [hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 
 /* ===== 封面 Cover ===== */
 .cover{
   position:fixed;inset:0;z-index:60;display:none;flex-direction:column;justify-content:space-between;
-  padding:clamp(1.1rem,3vw,2.2rem) clamp(1.1rem,4vw,2.6rem);
-  background:radial-gradient(120% 80% at 100% 0%,#ffffff 0%,rgba(255,255,255,0) 60%),var(--paper);
+  padding:clamp(1.1rem,3vw,1.8rem) clamp(1.2rem,4vw,2.6rem);
+  background:var(--paper);
   cursor:pointer;
 }
 body.at-cover .cover{display:flex}
-.cover-top{display:flex;align-items:center;justify-content:space-between;gap:1rem}
-.cover-meta{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-.cover-main{margin-top:auto;padding-bottom:clamp(1.6rem,7vh,5rem);animation:rise .7s var(--ease) both}
-.cover-title{font:500 clamp(3.4rem,13vw,10.5rem)/.92 var(--serif);letter-spacing:-.02em;color:var(--ink)}
-.cover-title em{font-style:italic;font-weight:400}
-.cover-sub{margin-top:clamp(.9rem,2vw,1.6rem);max-width:32em;color:var(--muted);font-size:clamp(.95rem,1.2vw,1.08rem)}
-.cover-foot{
-  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1.4rem;
-  border-top:1px solid var(--line);padding-top:1rem;animation:rise .7s .12s var(--ease) both;
-}
-.cover-credit{font:italic 400 .98rem/1.3 var(--serif);color:var(--muted)}
+.cover-top{display:flex;align-items:center;justify-content:flex-end;gap:1rem}
+.cover-main{margin-top:auto;padding-bottom:clamp(1.8rem,8vh,5rem);animation:rise .7s var(--ease) both}
+.cover-title{font:italic 600 clamp(3.2rem,12.5vw,10rem)/.95 var(--serif);letter-spacing:-.035em;color:var(--ink)}
+.cover-sub{margin-top:clamp(.9rem,2vw,1.5rem);max-width:32em;color:var(--muted);font-size:clamp(.95rem,1.2vw,1.06rem)}
+.cover-foot{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:.8rem 1.4rem;animation:rise .7s .12s var(--ease) both}
+.cover-credit{display:grid;gap:.35rem;justify-items:start}
+.credit-label{display:flex;align-items:center;gap:.8em;font:500 .72rem/1.15 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.credit-label::before{content:"";width:1.85em;height:1px;background:currentColor;opacity:.85}
+.credit-name{font:italic 600 clamp(1.15rem,1.5vw,1.45rem)/1.1 var(--serif);letter-spacing:-.015em}
 .cover-enter{
-  display:inline-flex;align-items:center;gap:.6rem;background:none;border:0;
-  padding:.35rem 0;border-bottom:1px solid var(--ink);
-  font:500 1.08rem/1 var(--serif);color:var(--ink);
+  display:inline-flex;align-items:center;gap:.6rem;background:none;border:0;padding:.35rem 0;
+  border-bottom:1px solid var(--line);
+  font:italic 400 1.05rem/1 var(--serif);color:var(--ink);
+  transition:border-color .2s;
 }
 .cover-enter .arrow{display:inline-block;transition:transform .35s var(--ease)}
+.cover:hover .cover-enter{border-bottom-color:var(--ink)}
 .cover:hover .cover-enter .arrow{transform:translateX(5px)}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 
 /* ===== 页眉 Mast ===== */
-.mast{position:sticky;top:0;z-index:40;background:rgba(250,249,244,.92);backdrop-filter:saturate(1.1) blur(8px);border-bottom:1px solid var(--line)}
-.mast-in{display:flex;align-items:center;gap:1rem;min-height:68px}
-.wordmark{text-decoration:none;font:italic 600 clamp(1.25rem,1.8vw,1.55rem)/1.1 var(--serif);letter-spacing:-.015em;white-space:nowrap}
-.wordmark small{font-size:.66em;font-weight:500}
-.mast nav{margin-left:auto;display:flex;align-items:center;gap:1.4rem}
-.nav-link{font:400 1.04rem/1.2 var(--serif);text-decoration:none;position:relative}
-.nav-link::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
-.nav-link:hover::after{transform:scaleX(1)}
-.lang-switch,.view-switch{background:none;border:1px solid var(--line);border-radius:2px;padding:.28rem .6rem;font-size:.82rem;line-height:1.3;color:var(--muted);transition:border-color .2s,color .2s}
-.lang-switch:hover,.view-switch:hover{border-color:var(--ink);color:var(--ink)}
+.mast{position:sticky;top:0;z-index:40;background:rgba(247,244,236,.94);backdrop-filter:saturate(1.05) blur(8px);border-bottom:1px solid var(--line)}
+.mast-in{display:flex;align-items:center;gap:1rem;min-height:72px}
+.wordmark{text-decoration:none;color:inherit;font:italic 600 clamp(1.25rem,1.9vw,1.72rem)/1.15 var(--serif);letter-spacing:-.025em;white-space:nowrap}
+.wordmark small{font-size:.68em;font-weight:400}
+.mast nav{margin-left:auto;display:flex;align-items:center;gap:1.3rem;font-size:.92rem}
+.nav-link,.lang-switch,.view-switch{
+  background:none;border:0;padding:0;color:#60574d;text-decoration:none;
+  font:italic 400 .92rem/1.15 var(--serif);
+}
+.nav-link:hover,.lang-switch:hover,.view-switch:hover{text-decoration:underline;text-underline-offset:.28em}
 
 /* ===== 索引 Index ===== */
-main{padding-block:clamp(2.2rem,5vw,4rem) clamp(2.5rem,6vw,5rem)}
-.works-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.4rem;margin-bottom:.7rem}
-.works-title{font:500 clamp(2.2rem,4vw,3rem)/1 var(--serif);letter-spacing:-.01em}
-.works-intro{color:var(--muted);font-size:.95rem}
-.note{color:var(--muted);font-size:.8rem;margin-bottom:1.5rem}
-
-.filters{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem 1.6rem;padding-block:.85rem;border-block:1px solid var(--line);margin-bottom:clamp(1.4rem,3vw,2.2rem)}
-.field{display:inline-flex;align-items:center;gap:.6rem}
-.field-label{font-size:.78rem;letter-spacing:.1em;color:var(--muted)}
+main{padding-block:clamp(1rem,2.4vw,1.6rem) clamp(2rem,5vw,4rem)}
+.filters{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.4rem;padding-block:.6rem 1.2rem}
+.field{display:inline-flex;align-items:center;gap:.5rem;font-size:.9rem}
+.field-label{color:var(--muted);letter-spacing:.02em}
 select#place{
-  appearance:none;-webkit-appearance:none;border:0;border-bottom:1px solid var(--line);border-radius:0;
-  background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%236d6a61' stroke-width='1.2'/%3E%3C/svg%3E") no-repeat right .15rem center;
-  padding:.25rem 1.4rem .25rem .1rem;font:500 1rem/1.4 var(--serif);min-height:36px;cursor:pointer;
+  max-width:15rem;min-height:42px;padding:.3rem .6rem;
+  border:1px solid var(--line);border-radius:3px;background:var(--paper);
+  font:400 .95rem/1.3 var(--sans);cursor:pointer;
+  transition:border-color .2s;
 }
-select#place:hover{border-color:var(--ink)}
-.years{display:flex;gap:.1rem;flex-wrap:wrap}
-.year-btn{border:0;background:none;padding:.25rem .55rem;font:500 .95rem/1.4 var(--serif);color:var(--muted);border-bottom:2px solid transparent;min-height:36px}
-.year-btn:hover{color:var(--ink)}
-.year-btn[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--accent)}
-#result{margin-left:auto;color:var(--muted);font-size:.85rem}
-#clear{background:none;border:0;padding:.25rem .1rem;color:var(--muted);font-size:.85rem;text-decoration:underline;text-underline-offset:.2em}
+select#place:hover{border-color:#353434}
+.years{display:flex;gap:.15rem;flex-wrap:wrap;align-items:center}
+.year-btn{
+  border:0;border-radius:3px;background:none;padding:.35rem .55rem;min-height:38px;
+  font:italic 400 .93rem/1.2 var(--serif);color:var(--muted);
+}
+.year-btn:hover{color:var(--ink);text-decoration:underline;text-underline-offset:.22em}
+.year-btn[aria-pressed="true"]{
+  color:var(--ink);text-decoration:underline;text-decoration-color:var(--rose);
+  text-underline-offset:.24em;text-decoration-thickness:2px;
+}
+#result{margin-left:auto;color:var(--muted);font-size:.86rem}
+#clear{background:none;border:0;padding:.25rem .1rem;color:var(--muted);font-size:.86rem;text-decoration:underline;text-underline-offset:.2em}
 #clear:hover{color:var(--ink)}
 
 /* ===== 作品网格 Grid ===== */
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(1.1rem,2vw,1.8rem) clamp(1rem,1.8vw,1.6rem)}
-.tile{min-width:0;container-type:inline-size}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.3rem 1.6rem}
+.tile{min-width:0}
 .frame{
   position:relative;display:flex;align-items:center;justify-content:center;width:100%;
-  aspect-ratio:1/.96;padding:0;border:0;background:var(--paper-2);overflow:hidden;
+  aspect-ratio:1/.96;padding:0;border:0;background:#fff;overflow:hidden;
 }
 .frame img{display:block;width:100%;height:100%;object-fit:contain}
-.frame:hover .plate i{color:var(--accent)}
-.plate{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.45rem;width:100%;height:100%;color:#bdb8a8;transition:color .3s}
+.frame:hover .plate i{color:var(--rose)}
+.plate{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.45rem;width:100%;height:100%;color:#c3bcae;transition:color .3s}
 .plate i{font:italic 400 clamp(2rem,3.4vw,3rem)/1 var(--serif);transition:color .3s}
 .plate small{font:600 .62rem/1 var(--sans);letter-spacing:.24em;text-transform:uppercase}
-.tile figcaption{display:flex;align-items:baseline;gap:.6rem;margin-top:.55rem}
-.tile .name{font:500 1.02rem/1.35 var(--serif);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tile figcaption small{margin-left:auto;color:var(--muted);font-size:.76rem;letter-spacing:.03em;white-space:nowrap}
-@container (max-width:180px){
-  .tile figcaption{flex-direction:column;align-items:flex-start;gap:.1rem}
-  .tile figcaption small{margin-left:0}
-}
+.tile figcaption{margin-top:.5rem}
+.tile .name{display:block;font:400 1.02rem/1.35 var(--serif);overflow-wrap:anywhere}
+.tile figcaption small{display:block;margin-top:.08rem;color:var(--muted);font-size:.8rem;letter-spacing:.02em;white-space:nowrap}
 
 .empty{padding:4rem 0;text-align:center;color:var(--muted)}
 .empty p{margin-bottom:1rem}
 .btn{
   display:inline-flex;align-items:center;gap:.35rem;min-height:40px;padding:.42rem .95rem;
-  border:1px solid var(--line);border-radius:2px;background:var(--paper);
+  border:1px solid var(--btn-line);border-radius:3px;background:var(--paper);color:var(--ink);
   font:400 .92rem/1.2 var(--sans);transition:border-color .2s;
 }
-.btn:hover{border-color:var(--ink)}
+.btn:hover{border-color:#353434}
 
 /* ===== 照片浏览器 Viewer ===== */
-#reader{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--paper);color:var(--ink)}
-#reader::backdrop{background:rgba(18,18,16,.45)}
+#reader{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#fff;color:var(--ink)}
+#reader::backdrop{background:#fff}
 #reader[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
-.viewer-head{display:flex;align-items:center;gap:1rem;padding:.65rem clamp(14px,3.5vw,42px);border-bottom:1px solid var(--line)}
-.wordmark-sm{font-size:clamp(1.05rem,1.5vw,1.3rem)}
+.viewer-head{display:flex;align-items:center;gap:1rem;padding:.65rem clamp(16px,4vw,54px)}
+.wordmark-sm{font-size:clamp(1.05rem,1.5vw,1.7rem)}
 .counter{font:italic 400 .95rem/1 var(--serif);color:var(--muted);letter-spacing:.03em}
-.viewer-head nav{margin-left:auto;display:flex;align-items:center;gap:.7rem}
-.stage{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:.6rem;padding:clamp(10px,2vw,22px) clamp(14px,3.5vw,42px) clamp(10px,2vw,16px);min-height:0}
+.viewer-head nav{margin-left:auto;display:flex;align-items:center;gap:1.3rem;font-size:.92rem}
+.tbtn{
+  background:none;border:0;padding:.3rem 0;color:#60574d;text-decoration:none;
+  font:italic 400 .95rem/1.2 var(--serif);
+}
+.tbtn:hover{text-decoration:underline;text-underline-offset:.28em}
+.stage{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:.6rem;padding:clamp(6px,1.4vw,14px) clamp(16px,4vw,54px) clamp(10px,2vw,18px);min-height:0}
 .print{display:grid;place-items:center;min-height:0;margin:0}
 .print img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
-.print .plate{width:min(100%,58vh);height:auto;aspect-ratio:1/.96}
+.print .plate{width:min(100%,58vh);height:auto;aspect-ratio:1/.96;border:1px solid var(--line)}
 .print .plate i{font-size:clamp(2.6rem,5vw,4.4rem)}
-.viewer-foot{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem}
-.caption{font:400 1rem/1.4 var(--serif);color:var(--muted)}
-.controls{margin-left:auto;display:flex;gap:.45rem;flex-wrap:wrap}
+.viewer-foot{display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem 1rem}
+.caption{font:400 .9rem/1.4 "Palatino Linotype",Palatino,Georgia,"Songti SC","Noto Serif SC",serif;color:#6c5d53}
+.controls{margin-left:auto;display:flex;gap:.9rem;flex-wrap:wrap;align-items:baseline}
 
 /* ===== 页脚 Foot ===== */
-.foot{border-top:1px solid var(--line);padding-block:1.4rem;color:var(--muted);font-size:.85rem}
+.foot{margin-top:2rem;border-top:1px solid var(--line);padding-block:1rem;color:var(--muted);font-size:.86rem}
 .foot-in{display:flex;flex-wrap:wrap;gap:.4rem 1rem;align-items:center;justify-content:space-between}
-#toCover{text-decoration:underline;text-underline-offset:.2em}
-#toCover:hover{color:var(--ink)}
+#toCover{text-decoration:none;text-underline-offset:.2em}
+#toCover:hover{text-decoration:underline}
 
 /* ===== 视图模式：默认电脑版（任何窗口宽度都保持四列桌面版式）；body.view-mobile 才启用窄屏自适应 ===== */
 @media (max-width:720px){
-  .mast nav{gap:.8rem}
-  .lang-switch,.view-switch{padding:.24rem .5rem}
+  .wordmark{font-size:1.06rem}
+  .mast nav{gap:.85rem}
 }
 @media (max-width:1020px){
   body.view-mobile .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
-@media (max-width:720px){
-  body.view-mobile .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+@media (max-width:600px){
+  body.view-mobile .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem .85rem}
   body.view-mobile .mast-in{min-height:60px}
-  body.view-mobile .filters{gap:.5rem 1rem}
+  body.view-mobile .mast nav{gap:.7rem}
+  body.view-mobile .filters{gap:.6rem 1rem}
   body.view-mobile #result{margin-left:0}
   body.view-mobile .cover-foot{align-items:flex-start;flex-direction:column}
   body.view-mobile .viewer-head{gap:.6rem}
-  body.view-mobile .controls{margin-left:0;width:100%}
-  body.view-mobile .controls .btn{flex:1;justify-content:center}
+  body.view-mobile .controls{margin-left:0;width:100%;justify-content:space-between}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -184,17 +188,19 @@ select#place:hover{border-color:var(--ink)}
 <!-- ===== 封面 Cover ===== -->
 <section class="cover" id="cover" aria-label="封面" data-zh-aria="封面" data-en-aria="Cover">
   <header class="cover-top">
-    <p class="cover-meta" data-zh="摄影索引 · Vol. 01" data-en="Photographic Index · Vol. 01">摄影索引 · Vol. 01</p>
     <button type="button" class="lang-switch" aria-label="Switch to English">EN</button>
   </header>
 
   <div class="cover-main">
-    <h1 class="cover-title">Huichow <em>Island</em></h1>
+    <h1 class="cover-title">Huichow Island</h1>
     <p class="cover-sub" data-zh="一份关于地方、光线与时间的摄影索引。" data-en="A photographic index of place, light and time.">一份关于地方、光线与时间的摄影索引。</p>
   </div>
 
   <footer class="cover-foot">
-    <p class="cover-credit">Photography by Huichow Island</p>
+    <p class="cover-credit">
+      <span class="credit-label" data-zh="摄影" data-en="Photography by">Photography by</span>
+      <span class="credit-name">Huichow Island</span>
+    </p>
     <button type="button" class="cover-enter" id="enter">
       <span data-zh="进入索引" data-en="Enter the index">进入索引</span>
       <span class="arrow" aria-hidden="true">→</span>
@@ -205,7 +211,7 @@ select#place:hover{border-color:var(--ink)}
 <!-- ===== 页眉 Mast ===== -->
 <header class="mast" id="top">
   <div class="wrap mast-in">
-    <a class="wordmark" href="#works">Huichow <small>Island</small></a>
+    <a class="wordmark" href="#works">Huichow Island <small>Photography</small></a>
     <nav aria-label="主导航" data-zh-aria="主导航" data-en-aria="Main">
       <a class="nav-link" href="#works" data-zh="索引" data-en="Index">索引</a>
       <button type="button" class="view-switch" id="viewSwitch" aria-label="切换到手机版">手机版</button>
@@ -217,11 +223,7 @@ select#place:hover{border-color:var(--ink)}
 <!-- ===== 索引 Index ===== -->
 <main class="wrap">
   <section id="works" aria-labelledby="works-title">
-    <div class="works-head">
-      <h2 class="works-title" id="works-title"><span data-zh="索引" data-en="Index">索引</span></h2>
-      <p class="works-intro" data-zh="按地点与年份浏览全部照片。" data-en="Browse every photograph by place and year.">按地点与年份浏览全部照片。</p>
-    </div>
-    <p class="note" data-zh="当前为版式预览：照片位将以你的作品替换。" data-en="Layout preview — photo slots will be replaced by your photographs.">当前为版式预览：照片位将以你的作品替换。</p>
+    <h2 class="sr-only" id="works-title" data-zh="索引" data-en="Index">索引</h2>
 
     <div class="filters">
       <label class="field">
@@ -332,11 +334,11 @@ select#place:hover{border-color:var(--ink)}
 <!-- ===== 照片浏览器 Viewer ===== -->
 <dialog id="reader" aria-label="照片浏览器" data-zh-aria="照片浏览器" data-en-aria="Photo viewer">
   <header class="viewer-head">
-    <span class="wordmark wordmark-sm">Huichow <small>Island</small></span>
+    <span class="wordmark wordmark-sm">Huichow Island <small>Photography</small></span>
     <span class="counter" id="counter">01 / 08</span>
     <nav>
       <button type="button" class="lang-switch" aria-label="Switch to English">EN</button>
-      <button type="button" class="btn" id="close" aria-label="关闭照片" data-zh-aria="关闭照片" data-en-aria="Close photograph"><span data-zh="关闭" data-en="Close">关闭</span>&nbsp;×</button>
+      <button type="button" class="tbtn" id="close" aria-label="关闭照片" data-zh-aria="关闭照片" data-en-aria="Close photograph"><span data-zh="关闭" data-en="Close">关闭</span>&nbsp;×</button>
     </nav>
   </header>
   <div class="stage">
@@ -344,9 +346,9 @@ select#place:hover{border-color:var(--ink)}
     <footer class="viewer-foot">
       <p class="caption" id="caption"></p>
       <div class="controls">
-        <button type="button" class="btn" id="prev" aria-label="上一张" data-zh-aria="上一张" data-en-aria="Previous photograph"><span aria-hidden="true">←</span> <span data-zh="上一张" data-en="Prev">上一张</span></button>
-        <button type="button" class="btn" id="play" aria-pressed="false"><span id="play-label" data-zh="播放" data-en="Play">播放</span></button>
-        <button type="button" class="btn" id="next" aria-label="下一张" data-zh-aria="下一张" data-en-aria="Next photograph"><span data-zh="下一张" data-en="Next">下一张</span> <span aria-hidden="true">→</span></button>
+        <button type="button" class="tbtn" id="prev" aria-label="上一张" data-zh-aria="上一张" data-en-aria="Previous photograph"><span aria-hidden="true">←</span> <span data-zh="上一张" data-en="Prev">上一张</span></button>
+        <button type="button" class="tbtn" id="play" aria-pressed="false"><span id="play-label" data-zh="播放" data-en="Play">播放</span></button>
+        <button type="button" class="tbtn" id="next" aria-label="下一张" data-zh-aria="下一张" data-en-aria="Next photograph"><span data-zh="下一张" data-en="Next">下一张</span> <span aria-hidden="true">→</span></button>
       </div>
     </footer>
   </div>
