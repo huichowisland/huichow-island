@@ -3,163 +3,149 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
-<meta name="theme-color" content="#f7f4ec">
-<title>Huichow Island · 摄影索引</title>
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#070708">
+<title>Huichow Island · 摄影作品集</title>
 <meta name="description" content="Huichow Island — a photographic index of place, light and time.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f7f4ec'/%3E%3Ctext x='32' y='47' font-family='Georgia,serif' font-style='italic' font-size='42' text-anchor='middle' fill='%2339332c'%3EH%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070708'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-style='italic' font-size='40' text-anchor='middle' fill='%23f2efe9'%3EH%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;500;600&display=swap">
 <style>
 /* ============================================================
-   Huichow Island — photographic index
-   界面参照 yanyaophoto.site：纸色 #f7f4ec · 墨 #39332c · 线 #d9d2c4 · 玫瑰 #88485e
+   Huichow Island — photographic index (dark)
+   黑底 #070708 · 墨 #f2efe9 · 暖金 #c8a97e · 圆角 18px · 交叉融合切换
    ============================================================ */
 :root{
-  --paper:#f7f4ec;
-  --ink:#39332c;
-  --muted:#766e63;
-  --line:#d9d2c4;
-  --btn-line:#bdbdb8;
-  --rose:#88485e;
+  --bg:#070708;
+  --bg-2:#0e0e10;
+  --panel:#151517;
+  --ink:#f2efe9;
+  --muted:#8f8a82;
+  --line:#232325;
+  --accent:#c8a97e;
   --serif:Georgia,"Songti SC","Noto Serif SC","Noto Serif CJK SC","SimSun",serif;
   --sans:system-ui,-apple-system,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
-  --wrap:1176px;
+  --wrap:1200px;
+  --radius:18px;
   --ease:cubic-bezier(.22,.61,.36,1);
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 1rem/1.65 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.65 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 body.at-cover{overflow:hidden}
-h1,h2,p,figure{margin:0}
+h1,h2,h3,p,figure{margin:0}
 button,select{font:inherit;color:inherit}
 button{cursor:pointer}
 a{color:inherit}
-:focus-visible{outline:2px solid #6b6357;outline-offset:3px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .wrap{width:min(var(--wrap),90%);margin-inline:auto}
 [hidden]{display:none!important}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 
-/* ===== 封面 Cover ===== */
-.cover{
-  position:fixed;inset:0;z-index:60;display:none;flex-direction:column;justify-content:space-between;
-  padding:clamp(1.1rem,3vw,1.8rem) clamp(1.2rem,4vw,2.6rem);
-  background:var(--paper);
-  cursor:pointer;
+/* ===== 封面 Cover：阿坝「太阳」视频循环 ===== */
+.cover{position:fixed;inset:0;z-index:60;display:none;overflow:hidden;background:#000;color:#fff;cursor:pointer;transition:opacity .62s var(--ease)}
+body.at-cover .cover{display:block}
+.cover.out{opacity:0;pointer-events:none}
+.cover-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;background:#000}
+.cover-scrim{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:
+    linear-gradient(180deg,rgba(0,0,0,.44) 0%,rgba(0,0,0,.05) 26%,rgba(0,0,0,.10) 55%,rgba(0,0,0,.76) 86%,rgba(0,0,0,.9) 100%),
+    radial-gradient(120% 85% at 50% 35%,rgba(0,0,0,0) 42%,rgba(0,0,0,.4) 100%);
 }
-body.at-cover .cover{display:flex}
+.cover-inner{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(1.1rem,3vw,1.8rem) clamp(1.2rem,4vw,2.6rem)}
 .cover-top{display:flex;align-items:center;justify-content:flex-end;gap:1rem}
-.cover-main{margin-top:auto;padding-bottom:clamp(1.8rem,8vh,5rem);animation:rise .7s var(--ease) both}
-.cover-title{font:italic 600 clamp(3.2rem,12.5vw,10rem)/.95 var(--serif);letter-spacing:-.035em;color:var(--ink)}
-.cover-sub{margin-top:clamp(.9rem,2vw,1.5rem);max-width:32em;color:var(--muted);font-size:clamp(.95rem,1.2vw,1.06rem)}
-.cover-foot{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:.8rem 1.4rem;animation:rise .7s .12s var(--ease) both}
+.cover .lang-switch{color:rgba(255,255,255,.85)}
+.cover .lang-switch:hover{color:#fff}
+.cover-main{margin-top:auto;padding-bottom:clamp(1.6rem,7vh,4.6rem);animation:rise .9s var(--ease) both}
+.cover-title{font:italic 600 clamp(3.1rem,12vw,9.8rem)/.95 var(--serif);letter-spacing:-.035em;color:#fbf8f2;text-shadow:0 4px 44px rgba(0,0,0,.5)}
+.cover-sub{margin-top:clamp(.9rem,2vw,1.4rem);max-width:36em;color:rgba(255,255,255,.86);font-size:clamp(.92rem,1.15vw,1.06rem);text-shadow:0 1px 14px rgba(0,0,0,.65)}
+.cover-foot{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:.8rem 1.4rem;animation:rise .9s .12s var(--ease) both}
 .cover-credit{display:grid;gap:.35rem;justify-items:start}
-.credit-label{display:flex;align-items:center;gap:.8em;font:500 .72rem/1.15 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.credit-label{display:flex;align-items:center;gap:.8em;font:500 .72rem/1.15 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.74)}
 .credit-label::before{content:"";width:1.85em;height:1px;background:currentColor;opacity:.85}
-.credit-name{font:italic 600 clamp(1.15rem,1.5vw,1.45rem)/1.1 var(--serif);letter-spacing:-.015em}
-.cover-enter{
-  display:inline-flex;align-items:center;gap:.6rem;background:none;border:0;padding:.35rem 0;
-  border-bottom:1px solid var(--line);
-  font:italic 400 1.05rem/1 var(--serif);color:var(--ink);
-  transition:border-color .2s;
-}
+.credit-name{font:italic 600 clamp(1.15rem,1.5vw,1.45rem)/1.1 var(--serif);letter-spacing:-.015em;color:#fff}
+.cover-actions{display:grid;justify-items:end;gap:.5rem;text-align:right}
+.cover-cap{font-size:.78rem;letter-spacing:.05em;color:rgba(255,255,255,.64);text-shadow:0 1px 10px rgba(0,0,0,.5)}
+.cover-enter{display:inline-flex;align-items:center;gap:.6rem;background:none;border:0;padding:.3rem 0;border-bottom:1px solid rgba(255,255,255,.42);font:italic 400 1.05rem/1 var(--serif);color:#fff;transition:border-color .25s}
 .cover-enter .arrow{display:inline-block;transition:transform .35s var(--ease)}
-.cover:hover .cover-enter{border-bottom-color:var(--ink)}
+.cover:hover .cover-enter{border-bottom-color:#fff}
 .cover:hover .cover-enter .arrow{transform:translateX(5px)}
-@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 
 /* ===== 页眉 Mast ===== */
-.mast{position:sticky;top:0;z-index:40;background:rgba(247,244,236,.94);backdrop-filter:saturate(1.05) blur(8px);border-bottom:1px solid var(--line)}
+.mast{position:sticky;top:0;z-index:40;background:rgba(7,7,8,.82);backdrop-filter:saturate(1.1) blur(14px);border-bottom:1px solid var(--line)}
 .mast-in{display:flex;align-items:center;gap:1rem;min-height:72px}
 .wordmark{text-decoration:none;color:inherit;font:italic 600 clamp(1.25rem,1.9vw,1.72rem)/1.15 var(--serif);letter-spacing:-.025em;white-space:nowrap}
 .wordmark small{font-size:.68em;font-weight:400}
 .mast nav{margin-left:auto;display:flex;align-items:center;gap:1.3rem;font-size:.92rem}
-.nav-link,.lang-switch,.view-switch{
-  background:none;border:0;padding:0;color:#60574d;text-decoration:none;
-  font:italic 400 .92rem/1.15 var(--serif);
-}
-.nav-link:hover,.lang-switch:hover,.view-switch:hover{text-decoration:underline;text-underline-offset:.28em}
+.nav-link,.lang-switch,.view-switch{background:none;border:0;padding:0;color:#b9b3a8;text-decoration:none;font:italic 400 .92rem/1.15 var(--serif);transition:color .2s}
+.nav-link:hover,.lang-switch:hover,.view-switch:hover{color:var(--ink);text-decoration:underline;text-underline-offset:.28em}
 
 /* ===== 索引 Index ===== */
-main{padding-block:clamp(1rem,2.4vw,1.6rem) clamp(2rem,5vw,4rem)}
-.filters{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.4rem;padding-block:.6rem 1.2rem}
-.field{display:inline-flex;align-items:center;gap:.5rem;font-size:.9rem}
-.field-label{color:var(--muted);letter-spacing:.02em}
-select#place{
-  max-width:15rem;min-height:42px;padding:.3rem .6rem;
-  border:1px solid var(--line);border-radius:3px;background:var(--paper);
-  font:400 .95rem/1.3 var(--sans);cursor:pointer;
-  transition:border-color .2s;
-}
-select#place:hover{border-color:#353434}
-.years{display:flex;gap:.15rem;flex-wrap:wrap;align-items:center}
-.year-btn{
-  border:0;border-radius:3px;background:none;padding:.35rem .55rem;min-height:38px;
-  font:italic 400 .93rem/1.2 var(--serif);color:var(--muted);
-}
-.year-btn:hover{color:var(--ink);text-decoration:underline;text-underline-offset:.22em}
-.year-btn[aria-pressed="true"]{
-  color:var(--ink);text-decoration:underline;text-decoration-color:var(--rose);
-  text-underline-offset:.24em;text-decoration-thickness:2px;
-}
-#result{margin-left:auto;color:var(--muted);font-size:.86rem}
-#clear{background:none;border:0;padding:.25rem .1rem;color:var(--muted);font-size:.86rem;text-decoration:underline;text-underline-offset:.2em}
-#clear:hover{color:var(--ink)}
+main{padding-block:clamp(.8rem,2vw,1.4rem) clamp(2.4rem,5vw,4rem)}
+.filters{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem 1.4rem;padding-block:.4rem 1rem}
+.chips{display:flex;flex-wrap:wrap;gap:.35rem}
+.chip{display:inline-flex;align-items:baseline;gap:.45em;background:none;border:1px solid transparent;border-radius:999px;padding:.42rem .95rem;color:var(--muted);font:italic 400 .95rem/1.25 var(--serif);transition:color .25s,background .25s,border-color .25s}
+.chip i{font-style:normal;font-family:var(--sans);font-size:.68em;letter-spacing:.03em;opacity:.6}
+.chip:hover{color:var(--ink)}
+.chip[aria-pressed="true"]{color:var(--ink);background:rgba(255,255,255,.075);border-color:rgba(255,255,255,.09)}
+#result{margin-left:auto;color:var(--muted);font-size:.85rem;white-space:nowrap}
 
-/* ===== 作品网格 Grid ===== */
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.3rem 1.6rem}
+.groups{transition:opacity .3s ease}
+.groups.switching{opacity:0}
+.group{margin-top:clamp(2rem,3.6vw,3.1rem)}
+.group:first-child{margin-top:.6rem}
+.group-head{display:flex;align-items:center;gap:1rem;margin-bottom:1rem}
+.group-name{font:400 clamp(1.45rem,2.5vw,2.1rem)/1.12 var(--serif);letter-spacing:-.01em;white-space:nowrap}
+.group-head .rule{flex:1;height:1px;background:var(--line)}
+.group-n{color:var(--muted);font-size:.8rem;letter-spacing:.05em;white-space:nowrap}
+
+/* ===== 作品网格 Grid：圆角 ===== */
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.05rem}
 .tile{min-width:0}
 .frame{
-  position:relative;display:flex;align-items:center;justify-content:center;width:100%;
-  aspect-ratio:1/.96;padding:0;border:0;background:#fff;overflow:hidden;
+  position:relative;display:block;width:100%;aspect-ratio:1/1;padding:0;border:0;border-radius:var(--radius);
+  background:var(--panel);overflow:hidden;cursor:zoom-in;
 }
-.frame img{display:block;width:100%;height:100%;object-fit:contain}
-.frame:hover .plate i{color:var(--rose)}
-.plate{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.45rem;width:100%;height:100%;color:#c3bcae;transition:color .3s}
-.plate i{font:italic 400 clamp(2rem,3.4vw,3rem)/1 var(--serif);transition:color .3s}
-.plate small{font:600 .62rem/1 var(--sans);letter-spacing:.24em;text-transform:uppercase}
-.tile figcaption{margin-top:.5rem}
-.tile .name{display:block;font:400 1.02rem/1.35 var(--serif);overflow-wrap:anywhere}
-.tile figcaption small{display:block;margin-top:.08rem;color:var(--muted);font-size:.8rem;letter-spacing:.02em;white-space:nowrap}
+.frame img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.001);transition:transform .9s var(--ease),filter .5s ease}
+.frame:hover img{transform:scale(1.06);filter:brightness(1.06)}
+.frame::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);pointer-events:none}
+.play{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;display:grid;place-items:center;background:rgba(8,8,10,.46);border:1px solid rgba(255,255,255,.24);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);pointer-events:none;transition:transform .4s var(--ease),background .3s}
+.play svg{width:18px;height:18px;fill:#fff;margin-left:2px}
+.frame:hover .play{transform:scale(1.08);background:rgba(8,8,10,.64)}
+.vsrc{display:none}
+.tile figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:.6rem;margin-top:.55rem;padding:0 .15rem}
+.tile .name{font:400 .98rem/1.35 var(--serif);color:var(--ink);overflow-wrap:anywhere}
+.tile figcaption small{color:var(--muted);font-size:.76rem;letter-spacing:.04em;white-space:nowrap}
 
-.empty{padding:4rem 0;text-align:center;color:var(--muted)}
-.empty p{margin-bottom:1rem}
-.btn{
-  display:inline-flex;align-items:center;gap:.35rem;min-height:40px;padding:.42rem .95rem;
-  border:1px solid var(--btn-line);border-radius:3px;background:var(--paper);color:var(--ink);
-  font:400 .92rem/1.2 var(--sans);transition:border-color .2s;
-}
-.btn:hover{border-color:#353434}
-
-/* ===== 照片浏览器 Viewer ===== */
-#reader{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#fff;color:var(--ink)}
-#reader::backdrop{background:#fff}
+/* ===== 照片浏览器 Viewer：黑底 · 圆角 · 交叉融合 ===== */
+#reader{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#050506;color:var(--ink);opacity:0;transition:opacity .45s ease}
 #reader[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
-.viewer-head{display:flex;align-items:center;gap:1rem;padding:.65rem clamp(16px,4vw,54px)}
+#reader.in{opacity:1}
+#reader::backdrop{background:#050506}
+.viewer-head{display:flex;align-items:center;gap:1rem;padding:.7rem clamp(16px,4vw,54px)}
 .wordmark-sm{font-size:clamp(1.05rem,1.5vw,1.7rem)}
 .counter{font:italic 400 .95rem/1 var(--serif);color:var(--muted);letter-spacing:.03em}
 .viewer-head nav{margin-left:auto;display:flex;align-items:center;gap:1.3rem;font-size:.92rem}
-.tbtn{
-  background:none;border:0;padding:.3rem 0;color:#60574d;text-decoration:none;
-  font:italic 400 .95rem/1.2 var(--serif);
-}
-.tbtn:hover{text-decoration:underline;text-underline-offset:.28em}
-.stage{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:.6rem;padding:clamp(6px,1.4vw,14px) clamp(16px,4vw,54px) clamp(10px,2vw,18px);min-height:0}
-.print{display:grid;place-items:center;min-height:0;margin:0}
-.print img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
-.print .plate{width:min(100%,58vh);height:auto;aspect-ratio:1/.96;border:1px solid var(--line)}
-.print .plate i{font-size:clamp(2.6rem,5vw,4.4rem)}
+.tbtn{background:none;border:0;padding:.3rem 0;color:#c9c1b5;text-decoration:none;font:italic 400 .95rem/1.2 var(--serif);transition:color .2s}
+.tbtn:hover{color:#fff;text-decoration:underline;text-underline-offset:.28em}
+.stage{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:.5rem;padding:clamp(4px,1vw,10px) clamp(16px,4vw,54px) clamp(10px,2vw,18px);min-height:0}
+.layers{position:relative;min-height:0;height:100%}
+.layer{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .95s cubic-bezier(.4,0,.2,1);pointer-events:none}
+.layer.on{opacity:1}
+.layer .full{display:block;max-width:100%;max-height:100%;min-height:0;width:auto;height:auto;border-radius:12px;box-shadow:0 24px 90px rgba(0,0,0,.6)}
+.layer video.full{background:#000}
 .viewer-foot{display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem 1rem}
-.caption{font:400 .9rem/1.4 "Palatino Linotype",Palatino,Georgia,"Songti SC","Noto Serif SC",serif;color:#6c5d53}
-.controls{margin-left:auto;display:flex;gap:.9rem;flex-wrap:wrap;align-items:baseline}
+.caption{font:400 .9rem/1.4 "Palatino Linotype",Palatino,Georgia,"Songti SC","Noto Serif SC",serif;color:#b6ada0}
+.controls{margin-left:auto;display:flex;gap:1rem;flex-wrap:wrap;align-items:baseline}
 
 /* ===== 页脚 Foot ===== */
 .foot{margin-top:2rem;border-top:1px solid var(--line);padding-block:1rem;color:var(--muted);font-size:.86rem}
 .foot-in{display:flex;flex-wrap:wrap;gap:.4rem 1rem;align-items:center;justify-content:space-between}
 #toCover{text-decoration:none;text-underline-offset:.2em}
-#toCover:hover{text-decoration:underline}
+#toCover:hover{text-decoration:underline;color:var(--ink)}
 
-/* ===== 视图模式：默认电脑版（任何窗口宽度都保持四列桌面版式）；body.view-mobile 才启用窄屏自适应 ===== */
+/* ===== 视图模式：默认电脑版四列；body.view-mobile 才启用窄屏自适应 ===== */
 @media (max-width:720px){
   .wordmark{font-size:1.06rem}
   .mast nav{gap:.85rem}
@@ -168,11 +154,13 @@ select#place:hover{border-color:#353434}
   body.view-mobile .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media (max-width:600px){
-  body.view-mobile .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem .85rem}
+  body.view-mobile{--radius:14px}
+  body.view-mobile .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
   body.view-mobile .mast-in{min-height:60px}
   body.view-mobile .mast nav{gap:.7rem}
-  body.view-mobile .filters{gap:.6rem 1rem}
+  body.view-mobile .filters{gap:.5rem 1rem}
   body.view-mobile #result{margin-left:0}
+  body.view-mobile .cover-actions{justify-items:start;text-align:left}
   body.view-mobile .cover-foot{align-items:flex-start;flex-direction:column}
   body.view-mobile .viewer-head{gap:.6rem}
   body.view-mobile .controls{margin-left:0;width:100%;justify-content:space-between}
@@ -185,27 +173,34 @@ select#place:hover{border-color:#353434}
 </head>
 <body class="at-cover">
 
-<!-- ===== 封面 Cover ===== -->
+<!-- ===== 封面 Cover：四川阿坝「太阳」视频循环 ===== -->
 <section class="cover" id="cover" aria-label="封面" data-zh-aria="封面" data-en-aria="Cover">
-  <header class="cover-top">
-    <button type="button" class="lang-switch" aria-label="Switch to English">EN</button>
-  </header>
+  <video class="cover-video" id="coverVideo" src="photos/aba/04.mp4" poster="photos/aba/04.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+  <span class="cover-scrim" aria-hidden="true"></span>
+  <div class="cover-inner">
+    <header class="cover-top">
+      <button type="button" class="lang-switch" aria-label="Switch to English">EN</button>
+    </header>
 
-  <div class="cover-main">
-    <h1 class="cover-title">Huichow Island</h1>
-    <p class="cover-sub" data-zh="一份关于地方、光线与时间的摄影索引。" data-en="A photographic index of place, light and time.">一份关于地方、光线与时间的摄影索引。</p>
+    <div class="cover-main">
+      <h1 class="cover-title">Huichow Island</h1>
+      <p class="cover-sub" data-zh="安徽 · 广东 · 广西 · 湖北 · 四川 —— 一份关于地方、光线与时间的摄影索引。" data-en="Anhui · Guangdong · Guangxi · Hubei · Sichuan — a photographic index of place, light and time.">安徽 · 广东 · 广西 · 湖北 · 四川 —— 一份关于地方、光线与时间的摄影索引。</p>
+    </div>
+
+    <footer class="cover-foot">
+      <p class="cover-credit">
+        <span class="credit-label" data-zh="摄影" data-en="Photography by">Photography by</span>
+        <span class="credit-name">Huichow Island</span>
+      </p>
+      <div class="cover-actions">
+        <p class="cover-cap" data-zh="封面影像 · 四川阿坝 · 太阳" data-en="Cover film · Sichuan · Aba · Sun">封面影像 · 四川阿坝 · 太阳</p>
+        <button type="button" class="cover-enter" id="enter">
+          <span data-zh="进入索引" data-en="Enter the index">进入索引</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+    </footer>
   </div>
-
-  <footer class="cover-foot">
-    <p class="cover-credit">
-      <span class="credit-label" data-zh="摄影" data-en="Photography by">Photography by</span>
-      <span class="credit-name">Huichow Island</span>
-    </p>
-    <button type="button" class="cover-enter" id="enter">
-      <span data-zh="进入索引" data-en="Enter the index">进入索引</span>
-      <span class="arrow" aria-hidden="true">→</span>
-    </button>
-  </footer>
 </section>
 
 <!-- ===== 页眉 Mast ===== -->
@@ -221,112 +216,405 @@ select#place:hover{border-color:#353434}
 </header>
 
 <!-- ===== 索引 Index ===== -->
-<main class="wrap">
+<main class="wrap" id="grid-area">
   <section id="works" aria-labelledby="works-title">
     <h2 class="sr-only" id="works-title" data-zh="索引" data-en="Index">索引</h2>
 
     <div class="filters">
-      <label class="field">
-        <span class="field-label" data-zh="地点" data-en="Place">地点</span>
-        <select id="place" aria-label="按地点筛选" data-zh-aria="按地点筛选" data-en-aria="Filter by place"></select>
-      </label>
-
-      <div class="field" role="group" aria-label="按年份筛选" data-zh-aria="按年份筛选" data-en-aria="Filter by year">
-        <span class="field-label" data-zh="年份" data-en="Year">年份</span>
-        <div class="years" id="years"></div>
+      <div class="chips" id="chips" role="group" aria-label="按分组筛选" data-zh-aria="按分组筛选" data-en-aria="Filter by group">
+        <button type="button" class="chip" data-group="" aria-pressed="true"><span data-zh="全部" data-en="All">全部</span><i>33</i></button>
+        <button type="button" class="chip" data-group="huangshan" aria-pressed="false"><span data-zh="安徽黄山" data-en="Anhui · Huangshan">安徽黄山</span><i>4</i></button>
+        <button type="button" class="chip" data-group="guangzhou" aria-pressed="false"><span data-zh="广东广州" data-en="Guangdong · Guangzhou">广东广州</span><i>14</i></button>
+        <button type="button" class="chip" data-group="wuzhou" aria-pressed="false"><span data-zh="广西梧州" data-en="Guangxi · Wuzhou">广西梧州</span><i>6</i></button>
+        <button type="button" class="chip" data-group="wuhan" aria-pressed="false"><span data-zh="湖北武汉" data-en="Hubei · Wuhan">湖北武汉</span><i>3</i></button>
+        <button type="button" class="chip" data-group="aba" aria-pressed="false"><span data-zh="四川阿坝" data-en="Sichuan · Aba">四川阿坝</span><i>6</i></button>
       </div>
-
-      <output id="result" aria-live="polite"></output>
-      <button type="button" id="clear" hidden data-zh="清除筛选" data-en="Clear">清除筛选</button>
+      <output id="result" aria-live="polite">共 33 件</output>
     </div>
 
-    <div class="grid" id="grid">
-
-      <figure class="tile" data-place="ili" data-year="2026">
-        <button type="button" class="frame" aria-label="查看照片：新疆 · 伊犁，2026" data-zh-aria="查看照片：新疆 · 伊犁，2026" data-en-aria="View photograph: Xinjiang · Ili, 2026">
-          <span class="plate" aria-hidden="true"><i>01</i><small data-zh="照片位" data-en="Photo slot">照片位</small></span>
+    <div class="groups" id="groups">
+    <section class="group" data-group="huangshan" aria-labelledby="g-huangshan">
+      <header class="group-head">
+        <h3 class="group-name" id="g-huangshan" data-zh="安徽黄山" data-en="Anhui · Huangshan">安徽黄山</h3>
+        <span class="rule" aria-hidden="true"></span>
+        <span class="group-n" data-zh="4 件" data-en="4 items">4 件</span>
+      </header>
+      <div class="grid">
+      <figure class="tile" data-group="huangshan" data-kind="photo">
+        <button type="button" class="frame" data-full="photos/huangshan/01.jpg" aria-label="查看照片：安徽黄山 01" data-zh-aria="查看照片：安徽黄山 01" data-en-aria="View photograph: Anhui · Huangshan 01">
+          <img src="photos/huangshan/01t.jpg" alt="" width="800" height="600" loading="lazy" decoding="async">
         </button>
         <figcaption>
-          <span class="name" data-zh="新疆 · 伊犁" data-en="Xinjiang · Ili">新疆 · 伊犁</span>
-          <small>2026 · 06</small>
+          <span class="name" data-zh="安徽黄山" data-en="Anhui · Huangshan">安徽黄山</span>
+          <small>01</small>
         </figcaption>
       </figure>
 
-      <figure class="tile" data-place="lijiang" data-year="2026">
-        <button type="button" class="frame" aria-label="查看照片：云南 · 丽江，2026" data-zh-aria="查看照片：云南 · 丽江，2026" data-en-aria="View photograph: Yunnan · Lijiang, 2026">
-          <span class="plate" aria-hidden="true"><i>02</i><small data-zh="照片位" data-en="Photo slot">照片位</small></span>
+      <figure class="tile" data-group="huangshan" data-kind="photo">
+        <button type="button" class="frame" data-full="photos/huangshan/02.jpg" aria-label="查看照片：安徽黄山 02" data-zh-aria="查看照片：安徽黄山 02" data-en-aria="View photograph: Anhui · Huangshan 02">
+          <img src="photos/huangshan/02t.jpg" alt="" width="800" height="600" loading="lazy" decoding="async">
         </button>
         <figcaption>
-          <span class="name" data-zh="云南 · 丽江" data-en="Yunnan · Lijiang">云南 · 丽江</span>
-          <small>2026 · 04</small>
+          <span class="name" data-zh="安徽黄山" data-en="Anhui · Huangshan">安徽黄山</span>
+          <small>02</small>
         </figcaption>
       </figure>
 
-      <figure class="tile" data-place="jiuzhaigou" data-year="2025">
-        <button type="button" class="frame" aria-label="查看照片：四川 · 九寨沟，2025" data-zh-aria="查看照片：四川 · 九寨沟，2025" data-en-aria="View photograph: Sichuan · Jiuzhaigou, 2025">
-          <span class="plate" aria-hidden="true"><i>03</i><small data-zh="照片位" data-en="Photo slot">照片位</small></span>
+      <figure class="tile" data-group="huangshan" data-kind="photo">
+        <button type="button" class="frame" data-full="photos/huangshan/03.jpg" aria-label="查看照片：安徽黄山 03" data-zh-aria="查看照片：安徽黄山 03" data-en-aria="View photograph: Anhui · Huangshan 03">
+          <img src="photos/huangshan/03t.jpg" alt="" width="800" height="600" loading="lazy" decoding="async">
         </button>
         <figcaption>
-          <span class="name" data-zh="四川 · 九寨沟" data-en="Sichuan · Jiuzhaigou">四川 · 九寨沟</span>
-          <small>2025 · 10</small>
+          <span class="name" data-zh="安徽黄山" data-en="Anhui · Huangshan">安徽黄山</span>
+          <small>03</small>
         </figcaption>
       </figure>
 
-      <figure class="tile" data-place="huangshan" data-year="2025">
-        <button type="button" class="frame" aria-label="查看照片：安徽 · 黄山，2025" data-zh-aria="查看照片：安徽 · 黄山，2025" data-en-aria="View photograph: Anhui · Huangshan, 2025">
-          <span class="plate" aria-hidden="true"><i>04</i><small data-zh="照片位" data-en="Photo slot">照片位</small></span>
+      <figure class="tile" data-group="huangshan" data-kind="photo">
+        <button type="button" class="frame" data-full="photos/huangshan/04.jpg" aria-label="查看照片：安徽黄山 04" data-zh-aria="查看照片：安徽黄山 04" data-en-aria="View photograph: Anhui · Huangshan 04">
+          <img src="photos/huangshan/04t.jpg" alt="" width="800" height="600" loading="lazy" decoding="async">
         </button>
         <figcaption>
-          <span class="name" data-zh="安徽 · 黄山" data-en="Anhui · Huangshan">安徽 · 黄山</span>
-          <small>2025 · 08</small>
+          <span class="name" data-zh="安徽黄山" data-en="Anhui · Huangshan">安徽黄山</span>
+          <small>04</small>
+        </figcaption>
+      </figure>
+      </div>
+    </section>
+
+    <section class="group" data-group="guangzhou" aria-labelledby="g-guangzhou">
+      <header class="group-head">
+        <h3 class="group-name" id="g-guangzhou" data-zh="广东广州" data-en="Guangdong · Guangzhou">广东广州</h3>
+        <span class="rule" aria-hidden="true"></span>
+        <span class="group-n" data-zh="14 件" data-en="14 items">14 件</span>
+      </header>
+      <div class="grid">
+      <figure class="tile" data-group="guangzhou" data-kind="photo">
+        <button type="button" class="frame" data-full="photos/guangzhou/01.jpg" aria-label="查看照片：广东广州 01" data-zh-aria="查看照片：广东广州 01" data-en-aria="View photograph: Guangdong · Guangzhou 01">
+          <img src="photos/guangzhou/01t.jpg" alt="" width="800" height="600" loading="lazy" decoding="async">
+        </button>
+        <figcaption>
+          <span class="name" data-zh="广东广州" data-en="Guangdong · Guangzhou">广东广州</span>
+          <small>01</small>
         </figcaption>
       </figure>
 
-      <figure class="tile" data-place="wuzhen" data-year="2025">
-        <button type="button" class="frame" aria-label="查看照片：浙江 · 乌镇，2025" data-zh-aria="查看照片：浙江 · 乌镇，2025" data-en-aria="View photograph: Zhejiang · Wuzhen, 2025">
-          <span class="plate" aria-hidden="true"><i>05</i><small data-zh="照片位" data-en="Photo slot">照片位</small></span>
+      <figure class="tile" data-group="guangzhou" data-kind="photo">
+        <button type="button" class="frame" data-full="photos/guangzhou/02.jpg" aria-label="查看照片：广东广州 02" data-zh-aria="查看照片：广东广州 02" data-en-aria="View photograph: Guangdong · Guangzhou 02">
+          <img src="photos/guangzhou/02t.jpg" alt="" width="800" height="600" loading="lazy" decoding="async">
         </button>
         <figcaption>
-          <span class="name" data-zh="浙江 · 乌镇" data-en="Zhejiang · Wuzhen">浙江 · 乌镇</span>
-          <small>2025 · 05</small>
+          <span class="name" data-zh="广东广州" data-en="Guangdong · Guangzhou">广东广州</span>
+          <small>02</small>
         </figcaption>
       </figure>
 
-      <figure class="tile" data-place="beihai" data-year="2024">
-        <button type="button" class="frame" aria-label="查看照片：广西 · 北海，2024" data-zh-aria="查看照片：广西 · 北海，2024" data-en-aria="View photograph: Guangxi · Beihai, 2024">
-          <span class="plate" aria-hidden="true"><i>06</i><small data-zh="照片位" data-en="Photo slot">照片位</small></span>
+      <figure class="tile" data-group="guangzhou" data-kind="photo">
+        <button type="button" class="frame" data-full="photos/guangzhou/03.jpg" aria-label="查看照片：广东广州 03" data-zh-aria="查看照片：广东广州 03" data-en-aria="View photograph: Guangdong · Guangzhou 03">
+          <img src="photos/guangzhou/03t.jpg" alt="" width="533" height="800" loading="lazy" decoding="async">
         </button>
         <figcaption>
-          <span class="name" data-zh="广西 · 北海" data-en="Guangxi · Beihai">广西 · 北海</span>
-          <small>2024 · 11</small>
+          <span class="name" data-zh="广东广州" data-en="Guangdong · Guangzhou">广东广州</span>
+          <small>03</small>
         </figcaption>
       </figure>
 
-      <figure class="tile" data-place="jieyang" data-year="2024">
-        <button type="button" class="frame" aria-label="查看照片：广东 · 揭阳，2024" data-zh-aria="查看照片：广东 · 揭阳，2024" data-en-aria="View photograph: Guangdong · Jieyang, 2024">
-          <span class="plate" aria-hidden="true"><i>07</i><small data-zh="照片位" data-en="Photo slot">照片位</small></span>
+      <figure class="tile" data-group="guangzhou" data-kind="photo">
+        <button type="button" class="frame" data-full="photos/guangzhou/04.jpg" aria-label="查看照片：广东广州 04" data-zh-aria="查看照片：广东广州 04" data-en-aria="View photograph: Guangdong · Guangzhou 04">
+          <img src="photos/guangzhou/04t.jpg" alt="" width="533" height="800" loading="lazy" decoding="async">
         </button>
         <figcaption>
-          <span class="name" data-zh="广东 · 揭阳" data-en="Guangdong · Jieyang">广东 · 揭阳</span>
-          <small>2024 · 07</small>
+          <span class="name" data-zh="广东广州" data-en="Guangdong · Guangzhou">广东广州</span>
+          <small>04</small>
         </figcaption>
       </figure>
 
-      <figure class="tile" data-place="xiapu" data-year="2023">
-        <button type="button" class="frame" aria-label="查看照片：福建 · 霞浦，2023" data-zh-aria="查看照片：福建 · 霞浦，2023" data-en-aria="View photograph: Fujian · Xiapu, 2023">
-          <span class="plate" aria-hidden="true"><i>08</i><small data-zh="照片位" data-en="Photo slot">照片位</small></span>
+      <figure class="tile" data-group="guangzhou" data-kind="photo">
+        <button type="button" class="frame" data-full="photos/guangzhou/05.jpg" aria-label="查看照片：广东广州 05" data-zh-aria="查看照片：广东广州 05" data-en-aria="View photograph: Guangdong · Guangzhou 05">
+          <img src="photos/guangzhou/05t.jpg" alt="" width="533" height="800" loading="lazy" decoding="async">
         </button>
         <figcaption>
-          <span class="name" data-zh="福建 · 霞浦" data-en="Fujian · Xiapu">福建 · 霞浦</span>
-          <small>2023 · 09</small>
+          <span class="name" data-zh="广东广州" data-en="Guangdong · Guangzhou">广东广州</span>
+          <small>05</small>
         </figcaption>
       </figure>
 
-    </div>
+      <figure class="tile" data-group="guangzhou" data-kind="photo">
+        <button type="button" class="frame" data-full="photos/guangzhou/06.jpg" aria-label="查看照片：广东广州 06" data-zh-aria="查看照片：广东广州 06" data-en-aria="View photograph: Guangdong · Guangzhou 06">
+          <img src="photos/guangzhou/06t.jpg" alt="" width="800" height="533" loading="lazy" decoding="async">
+        </button>
+        <figcaption>
+          <span class="name" data-zh="广东广州" data-en="Guangdong · Guangzhou">广东广州</span>
+          <small>06</small>
+        </figcaption>
+      </figure>
 
-    <div class="empty" id="empty" hidden>
-      <p data-zh="没有符合条件的照片。" data-en="No photographs in this selection.">没有符合条件的照片。</p>
-      <button type="button" class="btn" id="showAll" data-zh="查看全部照片" data-en="View all photographs">查看全部照片</button>
+      <figure class="tile" data-group="guangzhou" data-kind="photo">
+        <button type="button" class="frame" data-full="photos/guangzhou/07.jpg" aria-label="查看照片：广东广州 07" data-zh-aria="查看照片：广东广州 07" data-en-aria="View photograph: Guangdong · Guangzhou 07">
+          <img src="photos/guangzhou/07t.jpg" alt="" width="800" height="533" loading="lazy" decoding="async">
+        </button>
+        <figcaption>
+          <span class="name" data-zh="广东广州" data-en="Guangdong · Guangzhou">广东广州</span>
+          <small>07</small>
+        </figcaption>
+      </figure>
+
+      <figure class="tile" data-group="guangzhou" data-kind="photo">
+        <button type="button" class="frame" data-full="photos/guangzhou/08.jpg" aria-label="查看照片：广东广州 08" data-zh-aria="查看照片：广东广州 08" data-en-aria="View photograph: Guangdong · Guangzhou 08">
+          <img src="photos/guangzhou/08t.jpg" alt="" width="533" height="800" loading="lazy" decoding="async">
+        </button>
+        <figcaption>
+          <span class="name" data-zh="广东广州" data-en="Guangdong · Guangzhou">广东广州</span>
+          <small>08</small>
+        </figcaption>
+      </figure>
+
+      <figure class="tile" data-group="guangzhou" data-kind="photo">
+        <button type="button" class="frame" data-full="photos/guangzhou/09.jpg" aria-label="查看照片：广东广州 09" data-zh-aria="查看照片：广东广州 09" data-en-aria="View photograph: Guangdong · Guangzhou 09">
+          <img src="photos/guangzhou/09t.jpg" alt="" width="800" height="533" loading="lazy" decoding="async">
+        </button>
+        <figcaption>
+          <span class="name" data-zh="广东广州" data-en="Guangdong · Guangzhou">广东广州</span>
+          <small>09</small>
+        </figcaption>
+      </figure>
+
+      <figure class="tile" data-group="guangzhou" data-kind="photo">
+        <button type="button" class="frame" data-full="photos/guangzhou/10.jpg" aria-label="查看照片：广东广州 10" data-zh-aria="查看照片：广东广州 10" data-en-aria="View photograph: Guangdong · Guangzhou 10">
+          <img src="photos/guangzhou/10t.jpg" alt="" width="533" height="800" loading="lazy" decoding="async">
+        </button>
+        <figcaption>
+          <span class="name" data-zh="广东广州" data-en="Guangdong · Guangzhou">广东广州</span>
+          <small>10</small>
+        </figcaption>
+      </figure>
+
+      <figure class="tile" data-group="guangzhou" data-kind="photo">
+        <button type="button" class="frame" data-full="photos/guangzhou/11.jpg" aria-label="查看照片：广东广州 11" data-zh-aria="查看照片：广东广州 11" data-en-aria="View photograph: Guangdong · Guangzhou 11">
+          <img src="photos/guangzhou/11t.jpg" alt="" width="533" height="800" loading="lazy" decoding="async">
+        </button>
+        <figcaption>
+          <span class="name" data-zh="广东广州" data-en="Guangdong · Guangzhou">广东广州</span>
+          <small>11</small>
+        </figcaption>
+      </figure>
+
+      <figure class="tile" data-group="guangzhou" data-kind="photo">
+        <button type="button" class="frame" data-full="photos/guangzhou/12.jpg" aria-label="查看照片：广东广州 12" data-zh-aria="查看照片：广东广州 12" data-en-aria="View photograph: Guangdong · Guangzhou 12">
+          <img src="photos/guangzhou/12t.jpg" alt="" width="533" height="800" loading="lazy" decoding="async">
+        </button>
+        <figcaption>
+          <span class="name" data-zh="广东广州" data-en="Guangdong · Guangzhou">广东广州</span>
+          <small>12</small>
+        </figcaption>
+      </figure>
+
+      <figure class="tile" data-group="guangzhou" data-kind="photo">
+        <button type="button" class="frame" data-full="photos/guangzhou/13.jpg" aria-label="查看照片：广东广州 13" data-zh-aria="查看照片：广东广州 13" data-en-aria="View photograph: Guangdong · Guangzhou 13">
+          <img src="photos/guangzhou/13t.jpg" alt="" width="533" height="800" loading="lazy" decoding="async">
+        </button>
+        <figcaption>
+          <span class="name" data-zh="广东广州" data-en="Guangdong · Guangzhou">广东广州</span>
+          <small>13</small>
+        </figcaption>
+      </figure>
+
+      <figure class="tile" data-group="guangzhou" data-kind="photo">
+        <button type="button" class="frame" data-full="photos/guangzhou/14.jpg" aria-label="查看照片：广东广州 14" data-zh-aria="查看照片：广东广州 14" data-en-aria="View photograph: Guangdong · Guangzhou 14">
+          <img src="photos/guangzhou/14t.jpg" alt="" width="533" height="800" loading="lazy" decoding="async">
+        </button>
+        <figcaption>
+          <span class="name" data-zh="广东广州" data-en="Guangdong · Guangzhou">广东广州</span>
+          <small>14</small>
+        </figcaption>
+      </figure>
+      </div>
+    </section>
+
+    <section class="group" data-group="wuzhou" aria-labelledby="g-wuzhou">
+      <header class="group-head">
+        <h3 class="group-name" id="g-wuzhou" data-zh="广西梧州" data-en="Guangxi · Wuzhou">广西梧州</h3>
+        <span class="rule" aria-hidden="true"></span>
+        <span class="group-n" data-zh="6 件" data-en="6 items">6 件</span>
+      </header>
+      <div class="grid">
+      <figure class="tile" data-group="wuzhou" data-kind="photo">
+        <button type="button" class="frame" data-full="photos/wuzhou/01.jpg" aria-label="查看照片：广西梧州 01" data-zh-aria="查看照片：广西梧州 01" data-en-aria="View photograph: Guangxi · Wuzhou 01">
+          <img src="photos/wuzhou/01t.jpg" alt="" width="532" height="800" loading="lazy" decoding="async">
+        </button>
+        <figcaption>
+          <span class="name" data-zh="广西梧州" data-en="Guangxi · Wuzhou">广西梧州</span>
+          <small>01</small>
+        </figcaption>
+      </figure>
+
+      <figure class="tile" data-group="wuzhou" data-kind="photo">
+        <button type="button" class="frame" data-full="photos/wuzhou/02.jpg" aria-label="查看照片：广西梧州 02" data-zh-aria="查看照片：广西梧州 02" data-en-aria="View photograph: Guangxi · Wuzhou 02">
+          <img src="photos/wuzhou/02t.jpg" alt="" width="532" height="800" loading="lazy" decoding="async">
+        </button>
+        <figcaption>
+          <span class="name" data-zh="广西梧州" data-en="Guangxi · Wuzhou">广西梧州</span>
+          <small>02</small>
+        </figcaption>
+      </figure>
+
+      <figure class="tile" data-group="wuzhou" data-kind="photo">
+        <button type="button" class="frame" data-full="photos/wuzhou/03.jpg" aria-label="查看照片：广西梧州 03" data-zh-aria="查看照片：广西梧州 03" data-en-aria="View photograph: Guangxi · Wuzhou 03">
+          <img src="photos/wuzhou/03t.jpg" alt="" width="532" height="800" loading="lazy" decoding="async">
+        </button>
+        <figcaption>
+          <span class="name" data-zh="广西梧州" data-en="Guangxi · Wuzhou">广西梧州</span>
+          <small>03</small>
+        </figcaption>
+      </figure>
+
+      <figure class="tile" data-group="wuzhou" data-kind="photo">
+        <button type="button" class="frame" data-full="photos/wuzhou/04.jpg" aria-label="查看照片：广西梧州 04" data-zh-aria="查看照片：广西梧州 04" data-en-aria="View photograph: Guangxi · Wuzhou 04">
+          <img src="photos/wuzhou/04t.jpg" alt="" width="532" height="800" loading="lazy" decoding="async">
+        </button>
+        <figcaption>
+          <span class="name" data-zh="广西梧州" data-en="Guangxi · Wuzhou">广西梧州</span>
+          <small>04</small>
+        </figcaption>
+      </figure>
+
+      <figure class="tile" data-group="wuzhou" data-kind="photo">
+        <button type="button" class="frame" data-full="photos/wuzhou/05.jpg" aria-label="查看照片：广西梧州 05" data-zh-aria="查看照片：广西梧州 05" data-en-aria="View photograph: Guangxi · Wuzhou 05">
+          <img src="photos/wuzhou/05t.jpg" alt="" width="532" height="800" loading="lazy" decoding="async">
+        </button>
+        <figcaption>
+          <span class="name" data-zh="广西梧州" data-en="Guangxi · Wuzhou">广西梧州</span>
+          <small>05</small>
+        </figcaption>
+      </figure>
+
+      <figure class="tile" data-group="wuzhou" data-kind="photo">
+        <button type="button" class="frame" data-full="photos/wuzhou/06.jpg" aria-label="查看照片：广西梧州 06" data-zh-aria="查看照片：广西梧州 06" data-en-aria="View photograph: Guangxi · Wuzhou 06">
+          <img src="photos/wuzhou/06t.jpg" alt="" width="532" height="800" loading="lazy" decoding="async">
+        </button>
+        <figcaption>
+          <span class="name" data-zh="广西梧州" data-en="Guangxi · Wuzhou">广西梧州</span>
+          <small>06</small>
+        </figcaption>
+      </figure>
+      </div>
+    </section>
+
+    <section class="group" data-group="wuhan" aria-labelledby="g-wuhan">
+      <header class="group-head">
+        <h3 class="group-name" id="g-wuhan" data-zh="湖北武汉" data-en="Hubei · Wuhan">湖北武汉</h3>
+        <span class="rule" aria-hidden="true"></span>
+        <span class="group-n" data-zh="3 件" data-en="3 items">3 件</span>
+      </header>
+      <div class="grid">
+      <figure class="tile" data-group="wuhan" data-kind="photo">
+        <button type="button" class="frame" data-full="photos/wuhan/01.jpg" aria-label="查看照片：湖北武汉 01" data-zh-aria="查看照片：湖北武汉 01" data-en-aria="View photograph: Hubei · Wuhan 01">
+          <img src="photos/wuhan/01t.jpg" alt="" width="800" height="600" loading="lazy" decoding="async">
+        </button>
+        <figcaption>
+          <span class="name" data-zh="湖北武汉" data-en="Hubei · Wuhan">湖北武汉</span>
+          <small>01</small>
+        </figcaption>
+      </figure>
+
+      <figure class="tile" data-group="wuhan" data-kind="photo">
+        <button type="button" class="frame" data-full="photos/wuhan/02.jpg" aria-label="查看照片：湖北武汉 02" data-zh-aria="查看照片：湖北武汉 02" data-en-aria="View photograph: Hubei · Wuhan 02">
+          <img src="photos/wuhan/02t.jpg" alt="" width="800" height="600" loading="lazy" decoding="async">
+        </button>
+        <figcaption>
+          <span class="name" data-zh="湖北武汉" data-en="Hubei · Wuhan">湖北武汉</span>
+          <small>02</small>
+        </figcaption>
+      </figure>
+
+      <figure class="tile" data-group="wuhan" data-kind="photo">
+        <button type="button" class="frame" data-full="photos/wuhan/03.jpg" aria-label="查看照片：湖北武汉 03" data-zh-aria="查看照片：湖北武汉 03" data-en-aria="View photograph: Hubei · Wuhan 03">
+          <img src="photos/wuhan/03t.jpg" alt="" width="800" height="600" loading="lazy" decoding="async">
+        </button>
+        <figcaption>
+          <span class="name" data-zh="湖北武汉" data-en="Hubei · Wuhan">湖北武汉</span>
+          <small>03</small>
+        </figcaption>
+      </figure>
+      </div>
+    </section>
+
+    <section class="group" data-group="aba" aria-labelledby="g-aba">
+      <header class="group-head">
+        <h3 class="group-name" id="g-aba" data-zh="四川阿坝" data-en="Sichuan · Aba">四川阿坝</h3>
+        <span class="rule" aria-hidden="true"></span>
+        <span class="group-n" data-zh="6 件" data-en="6 items">6 件</span>
+      </header>
+      <div class="grid">
+      <figure class="tile" data-group="aba" data-kind="photo">
+        <button type="button" class="frame" data-full="photos/aba/01.jpg" aria-label="查看照片：四川阿坝 01" data-zh-aria="查看照片：四川阿坝 01" data-en-aria="View photograph: Sichuan · Aba 01">
+          <img src="photos/aba/01t.jpg" alt="" width="800" height="640" loading="lazy" decoding="async">
+        </button>
+        <figcaption>
+          <span class="name" data-zh="四川阿坝" data-en="Sichuan · Aba">四川阿坝</span>
+          <small>01</small>
+        </figcaption>
+      </figure>
+
+      <figure class="tile" data-group="aba" data-kind="photo">
+        <button type="button" class="frame" data-full="photos/aba/02.jpg" aria-label="查看照片：四川阿坝 02" data-zh-aria="查看照片：四川阿坝 02" data-en-aria="View photograph: Sichuan · Aba 02">
+          <img src="photos/aba/02t.jpg" alt="" width="604" height="800" loading="lazy" decoding="async">
+        </button>
+        <figcaption>
+          <span class="name" data-zh="四川阿坝" data-en="Sichuan · Aba">四川阿坝</span>
+          <small>02</small>
+        </figcaption>
+      </figure>
+
+      <figure class="tile" data-group="aba" data-kind="video" data-dur="4.9">
+        <button type="button" class="frame" data-full="photos/aba/03.mp4" aria-label="查看视频：四川阿坝 · 山" data-zh-aria="查看视频：四川阿坝 · 山" data-en-aria="View video: Sichuan · Aba · Mountain">
+          <img src="photos/aba/03t.jpg" alt="" width="800" height="450" loading="lazy" decoding="async">
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5.2v13.6L19 12z"/></svg></span>
+          <video class="vsrc" src="photos/aba/03.mp4" poster="photos/aba/03.jpg" preload="none" muted playsinline loop hidden></video>
+        </button>
+        <figcaption>
+          <span class="name" data-zh="四川阿坝 · 山" data-en="Sichuan · Aba · Mountain">四川阿坝 · 山</span>
+          <small data-zh="视频 · 00:05" data-en="Video · 00:05">视频 · 00:05</small>
+        </figcaption>
+      </figure>
+
+      <figure class="tile" data-group="aba" data-kind="video" data-dur="22.2">
+        <button type="button" class="frame" data-full="photos/aba/04.mp4" aria-label="查看视频：四川阿坝 · 太阳" data-zh-aria="查看视频：四川阿坝 · 太阳" data-en-aria="View video: Sichuan · Aba · Sun">
+          <img src="photos/aba/04t.jpg" alt="" width="800" height="450" loading="lazy" decoding="async">
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5.2v13.6L19 12z"/></svg></span>
+          <video class="vsrc" src="photos/aba/04.mp4" poster="photos/aba/04.jpg" preload="none" muted playsinline loop hidden></video>
+        </button>
+        <figcaption>
+          <span class="name" data-zh="四川阿坝 · 太阳" data-en="Sichuan · Aba · Sun">四川阿坝 · 太阳</span>
+          <small data-zh="视频 · 00:22" data-en="Video · 00:22">视频 · 00:22</small>
+        </figcaption>
+      </figure>
+
+      <figure class="tile" data-group="aba" data-kind="video" data-dur="7.3">
+        <button type="button" class="frame" data-full="photos/aba/05.mp4" aria-label="查看视频：四川阿坝 · 推进" data-zh-aria="查看视频：四川阿坝 · 推进" data-en-aria="View video: Sichuan · Aba · Push-in">
+          <img src="photos/aba/05t.jpg" alt="" width="800" height="450" loading="lazy" decoding="async">
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5.2v13.6L19 12z"/></svg></span>
+          <video class="vsrc" src="photos/aba/05.mp4" poster="photos/aba/05.jpg" preload="none" muted playsinline loop hidden></video>
+        </button>
+        <figcaption>
+          <span class="name" data-zh="四川阿坝 · 推进" data-en="Sichuan · Aba · Push-in">四川阿坝 · 推进</span>
+          <small data-zh="视频 · 00:07" data-en="Video · 00:07">视频 · 00:07</small>
+        </figcaption>
+      </figure>
+
+      <figure class="tile" data-group="aba" data-kind="video" data-dur="14.7">
+        <button type="button" class="frame" data-full="photos/aba/06.mp4" aria-label="查看视频：四川阿坝 · 远山" data-zh-aria="查看视频：四川阿坝 · 远山" data-en-aria="View video: Sichuan · Aba · Distant Peaks">
+          <img src="photos/aba/06t.jpg" alt="" width="800" height="450" loading="lazy" decoding="async">
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5.2v13.6L19 12z"/></svg></span>
+          <video class="vsrc" src="photos/aba/06.mp4" poster="photos/aba/06.jpg" preload="none" muted playsinline loop hidden></video>
+        </button>
+        <figcaption>
+          <span class="name" data-zh="四川阿坝 · 远山" data-en="Sichuan · Aba · Distant Peaks">四川阿坝 · 远山</span>
+          <small data-zh="视频 · 00:15" data-en="Video · 00:15">视频 · 00:15</small>
+        </figcaption>
+      </figure>
+      </div>
+    </section>
     </div>
   </section>
 </main>
@@ -335,20 +623,23 @@ select#place:hover{border-color:#353434}
 <dialog id="reader" aria-label="照片浏览器" data-zh-aria="照片浏览器" data-en-aria="Photo viewer">
   <header class="viewer-head">
     <span class="wordmark wordmark-sm">Huichow Island <small>Photography</small></span>
-    <span class="counter" id="counter">01 / 08</span>
+    <span class="counter" id="counter">01 / 33</span>
     <nav>
       <button type="button" class="lang-switch" aria-label="Switch to English">EN</button>
       <button type="button" class="tbtn" id="close" aria-label="关闭照片" data-zh-aria="关闭照片" data-en-aria="Close photograph"><span data-zh="关闭" data-en="Close">关闭</span>&nbsp;×</button>
     </nav>
   </header>
   <div class="stage">
-    <figure class="print" id="print"></figure>
+    <div class="layers" id="layers">
+      <div class="layer" id="layerA"></div>
+      <div class="layer" id="layerB"></div>
+    </div>
     <footer class="viewer-foot">
       <p class="caption" id="caption"></p>
       <div class="controls">
-        <button type="button" class="tbtn" id="prev" aria-label="上一张" data-zh-aria="上一张" data-en-aria="Previous photograph"><span aria-hidden="true">←</span> <span data-zh="上一张" data-en="Prev">上一张</span></button>
+        <button type="button" class="tbtn" id="prev" aria-label="上一张" data-zh-aria="上一张" data-en-aria="Previous"><span aria-hidden="true">←</span> <span data-zh="上一张" data-en="Prev">上一张</span></button>
         <button type="button" class="tbtn" id="play" aria-pressed="false"><span id="play-label" data-zh="播放" data-en="Play">播放</span></button>
-        <button type="button" class="tbtn" id="next" aria-label="下一张" data-zh-aria="下一张" data-en-aria="Next photograph"><span data-zh="下一张" data-en="Next">下一张</span> <span aria-hidden="true">→</span></button>
+        <button type="button" class="tbtn" id="next" aria-label="下一张" data-zh-aria="下一张" data-en-aria="Next"><span data-zh="下一张" data-en="Next">下一张</span> <span aria-hidden="true">→</span></button>
       </div>
     </footer>
   </div>
@@ -369,18 +660,16 @@ select#place:hover{border-color:#353434}
   var docEl = document.documentElement;
   var body = document.body;
   var tiles = Array.prototype.slice.call(document.querySelectorAll('.tile'));
-  var grid = document.getElementById('grid');
-  var placeSel = document.getElementById('place');
-  var yearsBox = document.getElementById('years');
+  var groups = Array.prototype.slice.call(document.querySelectorAll('.group'));
+  var chips = document.getElementById('chips');
+  var groupsBox = document.getElementById('groups');
   var resultOut = document.getElementById('result');
-  var clearBtn = document.getElementById('clear');
-  var emptyBox = document.getElementById('empty');
-  var showAllBtn = document.getElementById('showAll');
   var cover = document.getElementById('cover');
+  var coverVideo = document.getElementById('coverVideo');
   var enterBtn = document.getElementById('enter');
   var toCover = document.getElementById('toCover');
   var reader = document.getElementById('reader');
-  var printBox = document.getElementById('print');
+  var layers = [document.getElementById('layerA'), document.getElementById('layerB')];
   var counter = document.getElementById('counter');
   var caption = document.getElementById('caption');
   var prevBtn = document.getElementById('prev');
@@ -393,16 +682,20 @@ select#place:hover{border-color:#353434}
   var lang = 'zh';
   try { if (localStorage.getItem('hi-lang') === 'en') { lang = 'en'; } } catch (e) {}
 
-  /* 视图模式：默认电脑版（desktop）；'mobile' 才启用窄屏自适应 */
   var viewMode = 'desktop';
   try { if (localStorage.getItem('hi-view') === 'mobile') { viewMode = 'mobile'; } } catch (e) {}
 
-  var state = { place: '', year: '' };
+  var state = { group: '' };
   var list = [];
   var idx = 0;
   var timer = null;
   var playing = false;
   var SLIDE_MS = 5000;
+  var front = -1;
+  var loadSeq = 0;
+  var cleanT = null;
+  var fadeT = null;
+  var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   /* ---------- 语言 Language ---------- */
   function applyLang(next) {
@@ -414,12 +707,11 @@ select#place:hover{border-color:#353434}
     document.querySelectorAll('[data-zh-aria]').forEach(function (el) {
       el.setAttribute('aria-label', el.dataset[lang + 'Aria']);
     });
-    document.title = lang === 'zh' ? 'Huichow Island · 摄影索引' : 'Huichow Island · Photographic Index';
+    document.title = lang === 'zh' ? 'Huichow Island · 摄影作品集' : 'Huichow Island · Photographic Index';
     document.querySelectorAll('.lang-switch').forEach(function (b) {
       b.textContent = lang === 'zh' ? 'EN' : '中';
       b.setAttribute('aria-label', lang === 'zh' ? 'Switch to English' : '切换到中文');
     });
-    buildPlaces();
     applyFilter();
     syncPlay();
     applyView();
@@ -450,115 +742,111 @@ select#place:hover{border-color:#353434}
     });
   });
 
-  /* ---------- 地点筛选 Place filter ---------- */
-  function buildPlaces() {
-    var current = state.place;
-    placeSel.innerHTML = '';
-    placeSel.add(new Option(lang === 'zh' ? '全部地点' : 'All places', ''));
-    var seen = {};
-    tiles.forEach(function (t) {
-      var key = t.dataset.place;
-      if (seen[key]) { return; }
-      seen[key] = true;
-      var nm = t.querySelector('.name');
-      placeSel.add(new Option(nm.dataset[lang], key));
-    });
-    placeSel.value = current;
-  }
-
-  placeSel.addEventListener('change', function () {
-    state.place = placeSel.value;
-    applyFilter();
-  });
-
-  /* ---------- 年份筛选 Year filter ---------- */
-  function buildYears() {
-    var years = [];
-    tiles.forEach(function (t) {
-      if (years.indexOf(t.dataset.year) < 0) { years.push(t.dataset.year); }
-    });
-    years.sort(function (a, b) { return b - a; });
-
-    var allBtn = document.createElement('button');
-    allBtn.type = 'button';
-    allBtn.className = 'year-btn';
-    allBtn.dataset.year = '';
-    allBtn.dataset.zh = '全部';
-    allBtn.dataset.en = 'All';
-    allBtn.textContent = allBtn.dataset[lang];
-    allBtn.setAttribute('aria-pressed', 'true');
-    yearsBox.appendChild(allBtn);
-
-    years.forEach(function (y) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'year-btn';
-      b.dataset.year = y;
-      b.textContent = y;
-      b.setAttribute('aria-pressed', 'false');
-      yearsBox.appendChild(b);
-    });
-  }
-
-  yearsBox.addEventListener('click', function (e) {
-    var b = e.target.closest('.year-btn');
-    if (!b) { return; }
-    state.year = b.dataset.year;
-    applyFilter();
-  });
-
-  /* ---------- 筛选逻辑 Filtering ---------- */
-  function visible() {
-    return tiles.filter(function (t) {
-      return (!state.place || t.dataset.place === state.place) &&
-             (!state.year || t.dataset.year === state.year);
-    });
-  }
-
+  /* ---------- 分组筛选 Group filter ---------- */
   function applyFilter() {
-    var vis = visible();
-    var set = new Set(vis);
-    tiles.forEach(function (t) { t.hidden = !set.has(t); });
+    groups.forEach(function (g) {
+      g.hidden = !!(state.group && g.dataset.group !== state.group);
+    });
+    var vis = tiles.filter(function (t) {
+      return !t.closest('.group').hidden;
+    });
     resultOut.textContent = lang === 'zh'
-      ? '共 ' + vis.length + ' 张'
-      : vis.length + (vis.length === 1 ? ' photograph' : ' photographs');
-    clearBtn.hidden = !(state.place || state.year);
-    emptyBox.hidden = vis.length !== 0;
-    Array.prototype.forEach.call(yearsBox.children, function (b) {
-      b.setAttribute('aria-pressed', b.dataset.year === state.year ? 'true' : 'false');
+      ? '共 ' + vis.length + ' 件'
+      : vis.length + (vis.length === 1 ? ' item' : ' items');
+    Array.prototype.forEach.call(chips.children, function (c) {
+      c.setAttribute('aria-pressed', c.dataset.group === state.group ? 'true' : 'false');
     });
   }
 
-  clearBtn.addEventListener('click', function () {
-    state.place = '';
-    state.year = '';
-    placeSel.value = '';
-    applyFilter();
+  chips.addEventListener('click', function (e) {
+    var b = e.target.closest('.chip');
+    if (!b || b.dataset.group === state.group) { return; }
+    state.group = b.dataset.group;
+    Array.prototype.forEach.call(chips.children, function (c) {
+      c.setAttribute('aria-pressed', c.dataset.group === state.group ? 'true' : 'false');
+    });
+    clearTimeout(fadeT);
+    groupsBox.classList.add('switching');
+    fadeT = setTimeout(function () {
+      applyFilter();
+      requestAnimationFrame(function () { groupsBox.classList.remove('switching'); });
+    }, 280);
   });
 
-  showAllBtn.addEventListener('click', function () {
-    state.place = '';
-    state.year = '';
-    placeSel.value = '';
-    applyFilter();
-  });
+  /* ---------- 照片浏览器 Viewer（交叉融合切换） ---------- */
+  function pad(n) { return String(n).padStart(2, '0'); }
 
-  /* ---------- 照片浏览器 Viewer ---------- */
   function openReader(tile) {
-    list = visible();
+    list = tiles.filter(function (t) { return !t.closest('.group').hidden; });
     idx = list.indexOf(tile);
     if (idx < 0) { idx = 0; }
-    renderSlide();
     reader.showModal();
+    requestAnimationFrame(function () { reader.classList.add('in'); });
+    renderSlide();
   }
 
   function renderSlide() {
     if (!list.length) { return; }
     var t = list[idx];
-    var media = t.querySelector('.frame').firstElementChild.cloneNode(true);
-    printBox.replaceChildren(media);
-    counter.textContent = String(idx + 1).padStart(2, '0') + ' / ' + String(list.length).padStart(2, '0');
-    caption.textContent = t.querySelector('.name').textContent + ' — ' + t.querySelector('figcaption small').textContent;
+    counter.textContent = pad(idx + 1) + ' / ' + pad(list.length);
+    var cap = t.querySelector('.name').textContent;
+    var sub = t.querySelector('figcaption small').textContent;
+    caption.textContent = cap + ' · ' + sub;
+    var seq = ++loadSeq;
+
+    if (t.dataset.kind === 'video') {
+      var v = t.querySelector('video.vsrc').cloneNode(true);
+      v.removeAttribute('hidden');
+      v.className = 'full vmedia';
+      v.preload = 'auto';
+      v.controls = true;
+      v.autoplay = true;
+      v.muted = true;
+      v.loop = true;
+      v.setAttribute('playsinline', '');
+      paint(v);
+      var pr = v.play();
+      if (pr && pr.catch) { pr.catch(function () {}); }
+      return;
+    }
+
+    var img = new Image();
+    img.className = 'full';
+    img.alt = cap;
+    img.decoding = 'async';
+    img.src = t.querySelector('.frame').dataset.full;
+    var go = function () { if (seq === loadSeq) { paint(img); } };
+    if (img.decode) { img.decode().then(go, go); } else { img.onload = go; }
+  }
+
+  function paint(el) {
+    var nextIdx = front === 0 ? 1 : 0;
+    var nextLayer = layers[nextIdx];
+    var oldLayer = front >= 0 ? layers[front] : null;
+
+    if (oldLayer) {
+      var ov = oldLayer.querySelector('video');
+      if (ov) { ov.pause(); }
+    }
+    var nv = nextLayer.querySelector('video');
+    if (nv) { nv.pause(); }
+
+    nextLayer.classList.remove('on');
+    nextLayer.replaceChildren(el);
+    void nextLayer.offsetWidth;
+    nextLayer.classList.add('on');
+    if (oldLayer && oldLayer !== nextLayer) { oldLayer.classList.remove('on'); }
+    front = nextIdx;
+
+    clearTimeout(cleanT);
+    cleanT = setTimeout(function () {
+      var back = layers[front === 0 ? 1 : 0];
+      if (back && !back.classList.contains('on')) {
+        var bv = back.querySelector('video');
+        if (bv) { bv.pause(); }
+        back.replaceChildren();
+      }
+    }, 1150);
   }
 
   function step(d) {
@@ -567,7 +855,7 @@ select#place:hover{border-color:#353434}
     renderSlide();
   }
 
-  grid.addEventListener('click', function (e) {
+  document.getElementById('grid-area').addEventListener('click', function (e) {
     var btn = e.target.closest('.frame');
     if (!btn) { return; }
     openReader(btn.closest('.tile'));
@@ -576,9 +864,22 @@ select#place:hover{border-color:#353434}
   prevBtn.addEventListener('click', function () { step(-1); });
   nextBtn.addEventListener('click', function () { step(1); });
   closeBtn.addEventListener('click', function () { reader.close(); });
-  reader.addEventListener('close', function () { stopPlay(); });
+
+  reader.addEventListener('close', function () {
+    stopPlay();
+    loadSeq++;
+    layers.forEach(function (L) {
+      var v = L.querySelector('video');
+      if (v) { v.pause(); }
+      L.classList.remove('on');
+      L.replaceChildren();
+    });
+    front = -1;
+    reader.classList.remove('in');
+  });
 
   reader.addEventListener('keydown', function (e) {
+    if (e.target && e.target.tagName === 'VIDEO') { return; }
     if (e.key === 'ArrowLeft') { step(-1); e.preventDefault(); }
     if (e.key === 'ArrowRight') { step(1); e.preventDefault(); }
   });
@@ -591,20 +892,32 @@ select#place:hover{border-color:#353434}
     playBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
   }
 
+  function schedule() {
+    clearTimeout(timer);
+    if (!playing) { return; }
+    var t = list[idx];
+    var ms = SLIDE_MS;
+    if (t && t.dataset.kind === 'video') {
+      ms = Math.max(SLIDE_MS, Math.round(parseFloat(t.dataset.dur || 5) * 1000) + 1200);
+    }
+    timer = setTimeout(function () {
+      idx = (idx + 1) % list.length;
+      renderSlide();
+      schedule();
+    }, ms);
+  }
+
   function startPlay() {
     if (playing || !list.length) { return; }
     playing = true;
     syncPlay();
-    timer = setInterval(function () {
-      idx = (idx + 1) % list.length;
-      renderSlide();
-    }, SLIDE_MS);
+    schedule();
   }
 
   function stopPlay() {
     if (!playing) { return; }
     playing = false;
-    clearInterval(timer);
+    clearTimeout(timer);
     timer = null;
     syncPlay();
   }
@@ -614,9 +927,20 @@ select#place:hover{border-color:#353434}
   });
 
   /* ---------- 封面 Cover ---------- */
+  function playCover() {
+    if (reduceMotion || !coverVideo) { return; }
+    var p = coverVideo.play();
+    if (p && p.catch) { p.catch(function () {}); }
+  }
+
   function enterSite() {
-    body.classList.remove('at-cover');
-    window.scrollTo(0, 0);
+    if (!body.classList.contains('at-cover')) { return; }
+    cover.classList.add('out');
+    try { coverVideo.pause(); } catch (e) {}
+    setTimeout(function () {
+      body.classList.remove('at-cover');
+      cover.classList.remove('out');
+    }, 640);
   }
 
   enterBtn.addEventListener('click', function (e) {
@@ -641,11 +965,16 @@ select#place:hover{border-color:#353434}
   toCover.addEventListener('click', function (e) {
     e.preventDefault();
     body.classList.add('at-cover');
+    window.scrollTo(0, 0);
+    playCover();
   });
 
   /* ---------- 初始化 Init ---------- */
-  buildYears();
+  if (reduceMotion) {
+    try { coverVideo.removeAttribute('autoplay'); coverVideo.pause(); } catch (e) {}
+  }
   applyLang(lang);
+  playCover();
 })();
 </script>
 </body>
